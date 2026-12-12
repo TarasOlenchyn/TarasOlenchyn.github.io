@@ -243,10 +243,7 @@
     $("#side").innerHTML = `
       <div class="id-card">
         <img class="avatar" src="${p.photo}" alt="${esc(L(p.name))}" width="468" height="494">
-        <div>
-          <h1>${esc(L(p.name))}</h1>
-          <p class="status"><span class="dot"></span>${esc(t.openToWork)}</p>
-        </div>
+        <h1>${esc(L(p.name))}</h1>
       </div>
       <p class="headline">${esc(L(p.headline))}</p>
 
