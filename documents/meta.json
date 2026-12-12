@@ -2,9 +2,9 @@
   "_help": "Optional titles in three languages. Key = path inside the documents folder, e.g. files/certificates/2025-09-dtz-b1.pdf. The admin page (admin.html) fills this in automatically.",
   "files/other/2026-06-diplom-evaluation.pdf": {
     "title": {
-      "uk": "Оцінка диплома",
-      "en": "Diplom evaluation",
-      "de": "Zeugnisbewertung"
+      "uk": "Zeugnisbewertung DE",
+      "en": "Zeugnisbewertung DE",
+      "de": "Zeugnisbewertung DE"
     },
     "issuer": "Zentralstelle für ausländisches Bildungswesen",
     "date": "2026-06",
