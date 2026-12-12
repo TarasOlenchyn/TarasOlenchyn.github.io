@@ -2,20 +2,19 @@
   "use strict";
 
   const LANGS = ["uk", "en", "de"];
+  const VIEWS = ["profile", "experience", "skills", "education", "documents"];
   const UI = {
     uk: {
       htmlTitle: "Тарас Оленчин — Адміністрування · ІТ · Дані",
       metaDesc: "Інтерактивне резюме Тараса Оленчина: понад 12 років досвіду в державному управлінні, ІТ-підтримці та управлінні даними.",
-      nav: { profile: "Профіль", experience: "Досвід", skills: "Навички", education: "Освіта", documents: "Документи", contact: "Контакти" },
-      menu: "Меню",
-      downloadCv: "Завантажити CV (PDF)",
-      contactMe: "Зв’язатися",
-      viewDocs: "Документи",
+      nav: { profile: "Профіль", experience: "Досвід", skills: "Навички", education: "Освіта", documents: "Документи" },
       openToWork: "Відкритий до нових пропозицій",
-      profileLabel: "Профіль",
+      cvTitle: "Резюме (PDF)",
+      cvHint: "Оберіть мовну версію",
+      langNames: { de: "Deutsch", en: "English", uk: "Українська" },
+      contacts: "Контакти",
       profileTitle: "Коротко про мене",
       focusTitle: "Ключові напрями",
-      expLabel: "Досвід",
       expTitle: "Професійний шлях",
       filterAll: "Усе",
       filterCore: "Адміністрування, ІТ та дані",
@@ -26,16 +25,13 @@
       more: "Детальніше",
       less: "Згорнути",
       noMatch: "Немає позицій для цього фільтра.",
-      skillsLabel: "Навички",
       skillsTitle: "Компетенції",
-      skillsHint: "Натисніть на навичку, щоб побачити, де саме я її застосовував.",
+      skillsHint: "Натисніть на навичку — побачите, де саме я її застосовував.",
       langsTitle: "Мови",
       licenseTitle: "Посвідчення водія",
-      eduLabel: "Освіта",
       eduTitle: "Освіта та підвищення кваліфікації",
-      docsLabel: "Документи",
       docsTitle: "Дипломи, сертифікати та подяки",
-      docsIntro: "Скан-копії документів для ознайомлення. Натисніть на документ, щоб переглянути його.",
+      docsIntro: "Скан-копії документів. Натисніть на документ, щоб переглянути його.",
       docsEmpty: "Документи незабаром з’являться тут.",
       docsAll: "Усі",
       cats: { diplomas: "Дипломи", certificates: "Сертифікати", references: "Рекомендації", awards: "Подяки та нагороди", other: "Інше" },
@@ -45,9 +41,6 @@
       prev: "Попередній",
       next: "Наступний",
       pdfFallback: "Якщо документ не відображається, відкрийте його в новій вкладці.",
-      contactLabel: "Контакти",
-      contactTitle: "Буду радий спілкуванню",
-      contactText: "Відкритий до пропозицій у сфері адміністрування, ІТ-підтримки, роботи з даними та цифровізації публічних послуг.",
       email: "Електронна пошта",
       phone: "Телефон",
       address: "Адреса",
@@ -55,24 +48,21 @@
       nationality: "Громадянство",
       copy: "Копіювати",
       copied: "Скопійовано",
+      writeEmail: "Написати лист",
       vcard: "Зберегти контакт (vCard)",
-      print: "Друкувати",
-      updated: "Оновлено",
       yr: "р.", mo: "міс."
     },
     en: {
       htmlTitle: "Taras Olenchyn — Administration · IT · Data",
       metaDesc: "Interactive CV of Taras Olenchyn: 12+ years of experience in public administration, IT support and data management.",
-      nav: { profile: "Profile", experience: "Experience", skills: "Skills", education: "Education", documents: "Documents", contact: "Contact" },
-      menu: "Menu",
-      downloadCv: "Download CV (PDF)",
-      contactMe: "Get in touch",
-      viewDocs: "Documents",
+      nav: { profile: "Profile", experience: "Experience", skills: "Skills", education: "Education", documents: "Documents" },
       openToWork: "Open to new opportunities",
-      profileLabel: "Profile",
+      cvTitle: "CV (PDF)",
+      cvHint: "Choose a language version",
+      langNames: { de: "Deutsch", en: "English", uk: "Українська" },
+      contacts: "Contact",
       profileTitle: "About me",
       focusTitle: "Key areas",
-      expLabel: "Experience",
       expTitle: "Career path",
       filterAll: "All",
       filterCore: "Administration, IT & data",
@@ -83,16 +73,13 @@
       more: "Show details",
       less: "Show less",
       noMatch: "No positions match this filter.",
-      skillsLabel: "Skills",
       skillsTitle: "Competencies",
       skillsHint: "Click a skill to see where I applied it.",
       langsTitle: "Languages",
       licenseTitle: "Driving licence",
-      eduLabel: "Education",
       eduTitle: "Education & training",
-      docsLabel: "Documents",
       docsTitle: "Diplomas, certificates & references",
-      docsIntro: "Scanned copies for review. Click a document to view it.",
+      docsIntro: "Scanned copies. Click a document to view it.",
       docsEmpty: "Documents will be available here soon.",
       docsAll: "All",
       cats: { diplomas: "Diplomas", certificates: "Certificates", references: "References", awards: "Letters of appreciation & awards", other: "Other" },
@@ -102,9 +89,6 @@
       prev: "Previous",
       next: "Next",
       pdfFallback: "If the document does not display, open it in a new tab.",
-      contactLabel: "Contact",
-      contactTitle: "Let’s talk",
-      contactText: "Open to roles in administration, IT support, data management and the digitalisation of public services.",
       email: "Email",
       phone: "Phone",
       address: "Address",
@@ -112,24 +96,21 @@
       nationality: "Nationality",
       copy: "Copy",
       copied: "Copied",
+      writeEmail: "Send an email",
       vcard: "Save contact (vCard)",
-      print: "Print",
-      updated: "Updated",
       yr: "yr", mo: "mo"
     },
     de: {
       htmlTitle: "Taras Olenchyn — Verwaltung · IT · Daten",
       metaDesc: "Interaktiver Lebenslauf von Taras Olenchyn: über 12 Jahre Erfahrung in öffentlicher Verwaltung, IT-Support und Datenmanagement.",
-      nav: { profile: "Profil", experience: "Erfahrung", skills: "Kenntnisse", education: "Bildung", documents: "Dokumente", contact: "Kontakt" },
-      menu: "Menü",
-      downloadCv: "Lebenslauf (PDF)",
-      contactMe: "Kontakt aufnehmen",
-      viewDocs: "Dokumente",
+      nav: { profile: "Profil", experience: "Erfahrung", skills: "Kenntnisse", education: "Bildung", documents: "Dokumente" },
       openToWork: "Offen für neue Herausforderungen",
-      profileLabel: "Profil",
+      cvTitle: "Lebenslauf (PDF)",
+      cvHint: "Sprachversion wählen",
+      langNames: { de: "Deutsch", en: "English", uk: "Українська" },
+      contacts: "Kontakt",
       profileTitle: "Kurzprofil",
       focusTitle: "Schwerpunkte",
-      expLabel: "Erfahrung",
       expTitle: "Berufserfahrung",
       filterAll: "Alle",
       filterCore: "Verwaltung, IT & Daten",
@@ -140,16 +121,13 @@
       more: "Details anzeigen",
       less: "Weniger anzeigen",
       noMatch: "Keine Stationen für diesen Filter.",
-      skillsLabel: "Kenntnisse",
       skillsTitle: "Kernkompetenzen",
       skillsHint: "Klicken Sie auf eine Kenntnis, um zu sehen, wo ich sie eingesetzt habe.",
       langsTitle: "Sprachen",
       licenseTitle: "Führerschein",
-      eduLabel: "Bildung",
       eduTitle: "Aus- und Weiterbildung",
-      docsLabel: "Dokumente",
       docsTitle: "Zeugnisse, Zertifikate & Danksagungen",
-      docsIntro: "Gescannte Unterlagen zur Ansicht. Klicken Sie auf ein Dokument, um es zu öffnen.",
+      docsIntro: "Gescannte Unterlagen. Klicken Sie auf ein Dokument, um es zu öffnen.",
       docsEmpty: "Die Dokumente werden in Kürze hier bereitgestellt.",
       docsAll: "Alle",
       cats: { diplomas: "Diplome & Zeugnisse", certificates: "Zertifikate", references: "Arbeitszeugnisse & Referenzen", awards: "Danksagungen & Auszeichnungen", other: "Sonstiges" },
@@ -159,9 +137,6 @@
       prev: "Zurück",
       next: "Weiter",
       pdfFallback: "Falls das Dokument nicht angezeigt wird, öffnen Sie es in einem neuen Tab.",
-      contactLabel: "Kontakt",
-      contactTitle: "Ich freue mich auf Ihre Nachricht",
-      contactText: "Offen für Aufgaben in Verwaltung, IT-Support, Datenmanagement und der Digitalisierung öffentlicher Dienstleistungen.",
       email: "E-Mail",
       phone: "Telefon",
       address: "Adresse",
@@ -169,9 +144,8 @@
       nationality: "Staatsangehörigkeit",
       copy: "Kopieren",
       copied: "Kopiert",
+      writeEmail: "E-Mail schreiben",
       vcard: "Kontakt speichern (vCard)",
-      print: "Drucken",
-      updated: "Stand",
       yr: "J.", mo: "Mon."
     }
   };
@@ -182,7 +156,12 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const state = { lang: detectLang(), filter: { type: "all" }, docCat: "all", docs: [], viewer: -1, expanded: new Set() };
+  const state = {
+    lang: detectLang(),
+    view: VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "profile",
+    filter: { type: "all" }, docCat: "all", docs: [], docsLoaded: false,
+    cv: {}, viewer: -1, expanded: new Set()
+  };
 
   function detectLang() {
     const q = new URLSearchParams(location.search).get("lang");
@@ -231,7 +210,6 @@
     download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
     ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
-    image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>',
     cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
     award: '<circle cx="12" cy="9" r="5"/><path d="M8.5 13 7 21l5-3 5 3-1.5-8"/>',
     book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
@@ -240,61 +218,101 @@
     left: '<path d="M15 6l-6 6 6 6"/>',
     right: '<path d="M9 6l6 6-6 6"/>',
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>',
-    print: '<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/>',
-    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    chevron: '<path d="M6 9l6 6 6-6"/>'
   };
   const icon = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
 
-  /* ---------- render ---------- */
-  function renderAll() {
-    const t = T();
-    document.documentElement.lang = state.lang;
-    document.title = t.htmlTitle;
-    $('meta[name="description"]').setAttribute("content", t.metaDesc);
-    $$(".lang-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
-    $$("[data-nav]").forEach((a) => (a.textContent = t.nav[a.dataset.nav]));
-    $("#menu-btn").setAttribute("aria-label", t.menu);
-    renderHero(); renderProfile(); renderExperience(); renderSkills(); renderEducation(); renderDocs(); renderContact();
-    $("#foot-print").innerHTML = `${icon("print")}<span>${esc(t.print)}</span>`;
-    $("#foot-updated").textContent = `${t.updated}: 12/2026`;
-  }
-
-  function renderHero() {
+  /* ================= SIDEBAR ================= */
+  function renderSide() {
     const p = D.person, t = T();
-    $("#hero").innerHTML = `
-      <div class="hero-text reveal">
-        <p class="status"><span class="dot"></span>${esc(t.openToWork)}</p>
-        <h1>${esc(L(p.name))}</h1>
-        <p class="headline">${esc(L(p.headline))}</p>
-        <p class="loc">${icon("pin")}${esc(L(p.location))}</p>
-        <div class="actions">
-          <a class="btn primary" href="${p.cvPdf}" download>${icon("download")}<span>${esc(t.downloadCv)}</span></a>
-          <a class="btn" href="#contact">${icon("mail")}<span>${esc(t.contactMe)}</span></a>
-          <a class="btn ghost" href="#documents">${icon("file")}<span>${esc(t.viewDocs)}</span></a>
+    // CV versions: the current language first
+    const order = [state.lang, ...LANGS.filter((l) => l !== state.lang)].filter((l) => state.cv[l]);
+    const cvBtns = order.map((l, i) => `
+      <a class="cv-btn${i === 0 ? " primary" : ""}" href="${esc(state.cv[l].file)}" download="${esc(state.cv[l].file.split("/").pop())}" lang="${l}">
+        ${icon("download")}<span><b>${esc(t.langNames[l])}</b><small>PDF ↓</small></span>
+      </a>`).join("");
+
+    const row = (ic, label, value, href, copy) => `
+      <li>
+        <span class="c-ic">${icon(ic)}</span>
+        <span class="c-txt"><small>${esc(label)}</small>${href ? `<a href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(value)}</a>` : `<span>${esc(value)}</span>`}</span>
+        ${copy ? `<button class="icon-btn sm" data-copy="${esc(value)}" title="${esc(t.copy)}" aria-label="${esc(t.copy)}">${icon("copy")}</button>` : ""}
+      </li>`;
+
+    $("#side").innerHTML = `
+      <div class="id-card">
+        <img class="avatar" src="${p.photo}" alt="${esc(L(p.name))}" width="468" height="494">
+        <div>
+          <h1>${esc(L(p.name))}</h1>
+          <p class="status"><span class="dot"></span>${esc(t.openToWork)}</p>
         </div>
       </div>
-      <figure class="portrait reveal"><img src="${p.photo}" alt="${esc(L(p.name))}" width="468" height="494"></figure>
-      <ul class="stats reveal">
-        ${D.stats.map((s) => `<li><strong>${esc(s.value)}</strong><span>${esc(L(s.label))}</span></li>`).join("")}
-      </ul>`;
+      <p class="headline">${esc(L(p.headline))}</p>
+
+      <div class="cv-block">
+        <p class="side-label">${esc(t.cvTitle)}</p>
+        <div class="cv-list">${cvBtns}</div>
+      </div>
+
+      <details class="contacts" ${matchMedia("(min-width: 901px)").matches ? "open" : ""}>
+        <summary class="side-label">${esc(t.contacts)}${icon("chevron", "i chev")}</summary>
+        <ul class="contact-list">
+          ${row("mail", t.email, p.email, `mailto:${p.email}`, true)}
+          ${row("phone", t.phone, p.phone, `tel:${p.phoneIntl}`, true)}
+          ${row("in", "LinkedIn", "linkedin.com/in/tarasolenchyn", p.linkedin)}
+          ${row("pin", t.address, p.address, `https://maps.google.com/?q=${encodeURIComponent(p.address)}`)}
+          ${row("cake", t.birthdate, p.birthdate)}
+          ${row("flag", t.nationality, L(p.nationality))}
+        </ul>
+        <div class="side-actions">
+          <a class="btn sm" href="mailto:${p.email}">${icon("mail")}<span>${esc(t.writeEmail)}</span></a>
+          <button class="btn sm ghost" id="vcard">${icon("user")}<span>vCard</span></button>
+        </div>
+      </details>`;
   }
 
-  function sectionHead(label, title, extra = "") {
-    return `<header class="sec-head reveal"><p class="eyebrow">${esc(label)}</p><h2>${esc(title)}</h2>${extra}</header>`;
-  }
-
-  function renderProfile() {
+  /* ================= TABS ================= */
+  function renderTabs() {
     const t = T();
-    $("#profile").innerHTML = `
-      ${sectionHead(t.profileLabel, t.profileTitle)}
-      <p class="lead reveal">${esc(L(D.summary))}</p>
-      <h3 class="sub reveal">${esc(t.focusTitle)}</h3>
+    $("#tabs").innerHTML = VIEWS.map((v) => {
+      const on = v === state.view;
+      const badge = v === "documents" && state.docs.length ? `<em>${state.docs.length}</em>` : "";
+      return `<button role="tab" id="tab-${v}" aria-controls="view" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-view="${v}" class="${on ? "on" : ""}">${esc(t.nav[v])}${badge}</button>`;
+    }).join("");
+  }
+
+  function renderView() {
+    const v = $("#view");
+    v.setAttribute("aria-labelledby", `tab-${state.view}`);
+    v.innerHTML = ({ profile, experience, skills, education, documents })[state.view]();
+    v.classList.remove("enter"); void v.offsetWidth; v.classList.add("enter");
+  }
+
+  function go(view, { focus = false } = {}) {
+    state.view = view;
+    history.replaceState(null, "", `${location.pathname}${location.search}#${view}`);
+    renderTabs(); renderView();
+    $("#view").scrollTop = 0;
+    if (matchMedia("(max-width: 900px)").matches) $(".panel-top").scrollIntoView({ block: "start" });
+    if (focus) $(`#tab-${view}`).focus();
+  }
+
+  const head = (title, hint = "") => `<header class="view-head"><h2>${esc(title)}</h2>${hint ? `<p class="hint">${esc(hint)}</p>` : ""}</header>`;
+
+  /* ---------- views ---------- */
+  function profile() {
+    const t = T();
+    return `
+      ${head(t.profileTitle)}
+      <p class="lead">${esc(L(D.summary))}</p>
+      <ul class="stats">${D.stats.map((s) => `<li><strong>${esc(s.value)}</strong><span>${esc(L(s.label))}</span></li>`).join("")}</ul>
+      <h3 class="sub">${esc(t.focusTitle)}</h3>
       <div class="cards">
         ${D.highlights.map((h) => `
-          <article class="card reveal">
+          <article class="card">
             <div class="card-ic">${icon(h.icon)}</div>
-            <h4>${esc(L(h.title))}</h4>
-            <p>${esc(L(h.text))}</p>
+            <div><h4>${esc(L(h.title))}</h4><p>${esc(L(h.text))}</p></div>
           </article>`).join("")}
       </div>`;
   }
@@ -304,30 +322,23 @@
     return id;
   };
 
-  function renderExperience() {
+  function experience() {
     const t = T(), f = state.filter;
     const list = D.experience.filter((e) =>
       f.type === "all" ? true : f.type === "group" ? e.group === f.value : e.skills.includes(f.value));
-    const chips = [
-      ["all", t.filterAll], ["core", t.filterCore], ["other", t.filterOther]
-    ].map(([k, lbl]) => {
+    const chips = [["all", t.filterAll], ["core", t.filterCore], ["other", t.filterOther]].map(([k, lbl]) => {
       const active = (k === "all" && f.type === "all") || (f.type === "group" && f.value === k);
       return `<button class="chip${active ? " on" : ""}" data-exp-filter="${k}" aria-pressed="${active}">${esc(lbl)}</button>`;
     }).join("");
     const skillChip = f.type === "skill"
       ? `<span class="chip on skill-active">${esc(t.filterSkill)}: ${esc(skillLabel(f.value))}<button class="chip-x" data-exp-filter="all" aria-label="${esc(t.clearFilter)}">${icon("x")}</button></span>`
       : "";
-
     const block = (items) => `<ol class="timeline">${items.length ? items.map(expItem).join("") : `<li class="empty">${esc(t.noMatch)}</li>`}</ol>`;
-    // "All": core experience first (as in the CV), then other experience
     const body = f.type === "all"
       ? [["core", t.filterCore], ["other", t.filterOther]].map(([g, lbl]) =>
-          `<h3 class="sub group-title reveal">${esc(lbl)}</h3>${block(list.filter((e) => e.group === g))}`).join("")
+          `<h3 class="sub">${esc(lbl)}</h3>${block(list.filter((e) => e.group === g))}`).join("")
       : block(list);
-    $("#experience").innerHTML = `
-      ${sectionHead(t.expLabel, t.expTitle)}
-      <div class="filters reveal" role="toolbar">${chips}${skillChip}</div>
-      ${body}`;
+    return `${head(t.expTitle)}<div class="filters" role="toolbar">${chips}${skillChip}</div>${body}`;
   }
 
   function expItem(e) {
@@ -338,7 +349,7 @@
     const shown = open ? bullets : bullets.slice(0, 2);
     const current = e.periods.some((p) => p[1] === null);
     return `
-      <li class="t-item reveal ${e.group}${e.compact ? " compact" : ""}${current ? " current" : ""}">
+      <li class="t-item ${e.group}${e.compact ? " compact" : ""}${current ? " current" : ""}">
         <div class="t-when">
           ${e.periods.map((p) => `<span>${esc(fmtPeriod(p))}</span>`).join("")}
           ${e.compact ? "" : `<small>${esc(fmtDur(total))}</small>`}
@@ -353,24 +364,21 @@
       </li>`;
   }
 
-  function renderSkills() {
+  function skills() {
     const t = T(), p = D.person;
-    $("#skills").innerHTML = `
-      ${sectionHead(t.skillsLabel, t.skillsTitle, `<p class="hint">${esc(t.skillsHint)}</p>`)}
+    return `
+      ${head(t.skillsTitle, t.skillsHint)}
       <div class="skill-grid">
         ${D.skillGroups.map((g) => `
-          <article class="skill-group reveal">
+          <article class="skill-group">
             <h3>${esc(L(g.title))}</h3>
-            <div class="tags">${g.skills.map((s) => {
-              const used = D.experience.some((e) => e.skills.includes(s.id));
-              return used
-                ? `<button class="tag" data-skill="${s.id}">${esc(L(s.label))}</button>`
-                : `<span class="tag static">${esc(L(s.label))}</span>`;
-            }).join("")}</div>
+            <div class="tags">${g.skills.map((s) => D.experience.some((e) => e.skills.includes(s.id))
+              ? `<button class="tag" data-skill="${s.id}">${esc(L(s.label))}</button>`
+              : `<span class="tag static">${esc(L(s.label))}</span>`).join("")}</div>
           </article>`).join("")}
       </div>
       <div class="two-col">
-        <article class="panel reveal">
+        <article class="panel-box">
           <h3>${icon("lang")}${esc(t.langsTitle)}</h3>
           <ul class="langs">
             ${D.languages.map((l) => `
@@ -380,21 +388,21 @@
               </li>`).join("")}
           </ul>
         </article>
-        <article class="panel reveal">
+        <article class="panel-box">
           <h3>${icon("car")}${esc(t.licenseTitle)}</h3>
           <p class="license">${esc(L(p.license))}</p>
         </article>
       </div>`;
   }
 
-  function renderEducation() {
+  function education() {
     const t = T();
     const ic = { degree: "cap", training: "award", language: "lang", school: "book" };
-    $("#education").innerHTML = `
-      ${sectionHead(t.eduLabel, t.eduTitle)}
+    return `
+      ${head(t.eduTitle)}
       <ol class="edu">
         ${D.education.map((e) => `
-          <li class="edu-item reveal ${e.kind}">
+          <li class="edu-item ${e.kind}">
             <div class="edu-ic">${icon(ic[e.kind] || "award")}</div>
             <div>
               <p class="edu-when">${esc(fmtPeriod(e.period))}</p>
@@ -410,7 +418,7 @@
   const docTitle = (d) => L(d.title) || d.name;
   const docMeta = (d) => [L(d.issuer), d.date ? fmtYM(d.date) : ""].filter(Boolean).join(" · ");
 
-  function renderDocs() {
+  function documents() {
     const t = T();
     const present = CATS.filter((c) => state.docs.some((d) => d.category === c));
     if (state.docCat !== "all" && !present.includes(state.docCat)) state.docCat = "all";
@@ -419,25 +427,24 @@
       ? [["all", t.docsAll, state.docs.length], ...present.map((c) => [c, t.cats[c], state.docs.filter((d) => d.category === c).length])]
           .map(([k, lbl, n]) => `<button class="chip${state.docCat === k ? " on" : ""}" data-doc-cat="${k}" aria-pressed="${state.docCat === k}">${esc(lbl)} <em>${n}</em></button>`).join("")
       : "";
-    $("#documents").innerHTML = `
-      ${sectionHead(t.docsLabel, t.docsTitle, `<p class="hint">${esc(t.docsIntro)}</p>`)}
-      ${chips ? `<div class="filters reveal">${chips}</div>` : ""}
-      ${list.length ? `<div class="doc-grid">${list.map((d) => {
-        const i = state.docs.indexOf(d);
-        return `
-          <button class="doc reveal" data-doc="${i}">
-            <span class="doc-thumb ${d.type}">
-              ${d.thumbUrl || d.type === "image"
-                ? `<img src="${esc(d.thumbUrl || d.url)}" alt="" loading="lazy">${d.type === "pdf" ? "<b class=\"badge\">PDF</b>" : ""}`
-                : `${icon("file", "i big")}<b>PDF</b>`}
-            </span>
-            <span class="doc-info">
-              <span class="doc-cat">${esc(t.cats[d.category] || d.category)}</span>
-              <strong>${esc(docTitle(d))}</strong>
-              ${docMeta(d) ? `<small>${esc(docMeta(d))}</small>` : ""}
-            </span>
-          </button>`;
-      }).join("")}</div>` : `<div class="docs-empty reveal">${icon("file", "i big")}<p>${esc(t.docsEmpty)}</p></div>`}`;
+    const grid = list.length ? `<div class="doc-grid">${list.map((d) => {
+      const i = state.docs.indexOf(d);
+      return `
+        <button class="doc" data-doc="${i}">
+          <span class="doc-thumb ${d.type}">
+            ${d.thumbUrl || d.type === "image"
+              ? `<img src="${esc(d.thumbUrl || d.url)}" alt="" loading="lazy">${d.type === "pdf" ? '<b class="badge">PDF</b>' : ""}`
+              : `${icon("file", "i big")}<b>PDF</b>`}
+          </span>
+          <span class="doc-info">
+            <span class="doc-cat">${esc(t.cats[d.category] || d.category)}</span>
+            <strong>${esc(docTitle(d))}</strong>
+            ${docMeta(d) ? `<small>${esc(docMeta(d))}</small>` : ""}
+          </span>
+        </button>`;
+    }).join("")}</div>`
+      : state.docsLoaded ? `<div class="docs-empty">${icon("file", "i big")}<p>${esc(t.docsEmpty)}</p></div>` : `<div class="docs-empty"><span class="spinner"></span></div>`;
+    return `${head(t.docsTitle, t.docsIntro)}${chips ? `<div class="filters">${chips}</div>` : ""}${grid}`;
   }
 
   /* Documents = files in documents/files/<category>/ of the GitHub repo
@@ -445,6 +452,7 @@
      + optional titles/dates from documents/meta.json. If the API is unreachable, meta.json alone is used. */
   const REPO_API = "https://api.github.com/repos/TarasOlenchyn/TarasOlenchyn.github.io/git/trees/main?recursive=1";
   const DOC_EXT = { pdf: "pdf", jpg: "image", jpeg: "image", png: "image", webp: "image", gif: "image" };
+  const href = (p) => "documents/" + p.split("/").map(encodeURIComponent).join("/");
 
   async function loadDocs() {
     const [meta, tree] = await Promise.all([
@@ -455,7 +463,6 @@
       ? tree.tree.filter((n) => n.type === "blob" && n.path.startsWith("documents/files/")).map((n) => n.path.slice(10))
       : Object.keys(meta).filter((k) => k.startsWith("files/"));
     keys = keys.filter((k) => DOC_EXT[k.split(".").pop().toLowerCase()]);
-    const href = (p) => "documents/" + p.split("/").map(encodeURIComponent).join("/");
     const items = keys.map((k) => {
       const m = meta[k] || {};
       const parts = k.split("/");
@@ -474,9 +481,23 @@
     });
     state.docs = CATS.flatMap((c) => items.filter((d) => d.category === c)
       .sort((a, b) => b.order - a.order || (b.date || "").localeCompare(a.date || "")));
-    renderDocs(); observeReveal();
+    state.docsLoaded = true;
+    renderTabs();
+    if (state.view === "documents") renderView();
   }
 
+  /* CV language versions: cv/cv.json → { "de": { "file": "cv/…pdf", "updated": "2026-12" }, … } */
+  async function loadCv() {
+    try {
+      const r = await fetch("cv/cv.json", { cache: "no-cache" });
+      if (!r.ok) throw 0;
+      const j = await r.json();
+      state.cv = Object.fromEntries(Object.entries(j).filter(([l, v]) => LANGS.includes(l) && v?.file));
+    } catch { state.cv = {}; }
+    renderSide();
+  }
+
+  /* ---------- viewer ---------- */
   function openViewer(i) {
     state.viewer = i;
     const d = state.docs[i], t = T(), dlg = $("#viewer");
@@ -500,39 +521,12 @@
   }
   const stepViewer = (s) => openViewer((state.viewer + s + state.docs.length) % state.docs.length);
 
-  function renderContact() {
-    const t = T(), p = D.person;
-    const row = (ic, label, value, href, copy) => `
-      <li>
-        <span class="c-ic">${icon(ic)}</span>
-        <span class="c-txt"><small>${esc(label)}</small>${href ? `<a href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(value)}</a>` : `<span>${esc(value)}</span>`}</span>
-        ${copy ? `<button class="icon-btn sm" data-copy="${esc(value)}" title="${esc(t.copy)}" aria-label="${esc(t.copy)}">${icon("copy")}</button>` : ""}
-      </li>`;
-    $("#contact").innerHTML = `
-      ${sectionHead(t.contactLabel, t.contactTitle, `<p class="hint">${esc(t.contactText)}</p>`)}
-      <div class="contact-wrap reveal">
-        <ul class="contact-list">
-          ${row("mail", t.email, p.email, `mailto:${p.email}`, true)}
-          ${row("phone", t.phone, p.phone, `tel:${p.phoneIntl}`, true)}
-          ${row("in", "LinkedIn", "linkedin.com/in/tarasolenchyn", p.linkedin)}
-          ${row("pin", t.address, p.address, `https://maps.google.com/?q=${encodeURIComponent(p.address)}`)}
-          ${row("cake", t.birthdate, p.birthdate)}
-          ${row("flag", t.nationality, L(p.nationality))}
-        </ul>
-        <div class="contact-actions">
-          <a class="btn primary" href="mailto:${p.email}">${icon("mail")}<span>${esc(t.contactMe)}</span></a>
-          <a class="btn" href="${p.cvPdf}" download>${icon("download")}<span>${esc(t.downloadCv)}</span></a>
-          <button class="btn ghost" id="vcard">${icon("user")}<span>${esc(t.vcard)}</span></button>
-        </div>
-      </div>`;
-  }
-
   function downloadVCard() {
     const p = D.person;
     const v = [
       "BEGIN:VCARD", "VERSION:3.0",
       "N:Olenchyn;Taras;;;", "FN:Taras Olenchyn",
-      `TITLE:${D.person.headline.de}`,
+      `TITLE:${p.headline.de}`,
       `EMAIL;TYPE=INTERNET:${p.email}`, `TEL;TYPE=CELL:${p.phoneIntl}`,
       "ADR;TYPE=HOME:;;Katharinenstraße 3;Hürth;;50354;Germany",
       `URL:${location.origin}${location.pathname}`, `X-SOCIALPROFILE;TYPE=linkedin:${p.linkedin}`,
@@ -545,55 +539,45 @@
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  /* ---------- reveal & scrollspy ---------- */
-  let revealObs;
-  function observeReveal() {
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      $$(".reveal").forEach((el) => el.classList.add("in")); return;
-    }
-    revealObs ||= new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("in"); revealObs.unobserve(e.target); }
-    }), { rootMargin: "0px 0px -6% 0px" });
-    $$(".reveal:not(.in)").forEach((el) => revealObs.observe(el));
-  }
-  function scrollSpy() {
-    const links = $$("[data-nav]");
-    const obs = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.dataset.nav === e.target.id));
-    }), { rootMargin: "-45% 0px -50% 0px" });
-    $$("main > section[id]").forEach((s) => obs.observe(s));
+  /* ---------- render all / language ---------- */
+  function renderAll() {
+    const t = T();
+    document.documentElement.lang = state.lang;
+    document.title = t.htmlTitle;
+    $('meta[name="description"]').setAttribute("content", t.metaDesc);
+    $$(".lang-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+    renderSide(); renderTabs(); renderView();
   }
 
-  /* ---------- events ---------- */
   function setLang(l) {
     state.lang = l; localStorage.setItem("lang", l);
     const u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u);
-    renderAll(); observeReveal();
+    renderAll();
     if ($("#viewer").open && state.viewer >= 0) openViewer(state.viewer);
   }
 
+  /* ---------- events ---------- */
   document.addEventListener("click", (ev) => {
     const el = ev.target.closest("button, a");
     if (!el) return;
     if (el.dataset.lang) return setLang(el.dataset.lang);
+    if (el.dataset.view) return go(el.dataset.view);
     if (el.dataset.expFilter) {
       const k = el.dataset.expFilter;
       state.filter = k === "all" ? { type: "all" } : { type: "group", value: k };
-      renderExperience(); observeReveal(); return;
+      return renderView();
     }
     if (el.dataset.skill) {
       const s = el.dataset.skill;
       state.filter = state.filter.type === "skill" && state.filter.value === s ? { type: "all" } : { type: "skill", value: s };
-      renderExperience(); observeReveal();
-      if (!el.closest("#experience")) $("#experience").scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
+      return state.view === "experience" ? renderView() : go("experience");
     }
     if (el.dataset.expand) {
       const id = el.dataset.expand;
       state.expanded.has(id) ? state.expanded.delete(id) : state.expanded.add(id);
-      renderExperience(); observeReveal(); return;
+      return renderView();
     }
-    if (el.dataset.docCat) { state.docCat = el.dataset.docCat; renderDocs(); observeReveal(); return; }
+    if (el.dataset.docCat) { state.docCat = el.dataset.docCat; return renderView(); }
     if (el.dataset.doc) return openViewer(+el.dataset.doc);
     if (el.dataset.v === "close") return $("#viewer").close();
     if (el.dataset.v === "prev") return stepViewer(-1);
@@ -601,15 +585,21 @@
     if (el.dataset.copy) {
       navigator.clipboard?.writeText(el.dataset.copy).then(() => {
         el.classList.add("ok"); el.title = T().copied; setTimeout(() => el.classList.remove("ok"), 1400);
-      }); return;
+      });
+      return;
     }
     if (el.id === "vcard") return downloadVCard();
-    if (el.id === "foot-print") return window.print();
-    if (el.id === "menu-btn") {
-      const open = document.body.classList.toggle("menu-open");
-      el.setAttribute("aria-expanded", String(open)); return;
-    }
-    if (el.matches("[data-nav]")) document.body.classList.remove("menu-open");
+  });
+
+  // keyboard navigation between tabs (←/→)
+  $("#tabs").addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const i = VIEWS.indexOf(state.view) + (e.key === "ArrowRight" ? 1 : -1);
+    go(VIEWS[(i + VIEWS.length) % VIEWS.length], { focus: true });
+  });
+  addEventListener("hashchange", () => {
+    const v = location.hash.slice(1);
+    if (VIEWS.includes(v) && v !== state.view) go(v);
   });
 
   const viewer = $("#viewer");
@@ -621,8 +611,5 @@
     if (e.key === "ArrowRight") stepViewer(1);
   });
 
-  const header = $(".topbar");
-  addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 8), { passive: true });
-
-  renderAll(); observeReveal(); scrollSpy(); loadDocs();
+  renderAll(); loadCv(); loadDocs();
 })();

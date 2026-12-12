@@ -24,8 +24,7 @@ window.CV = {
       en: "B, B1, C, C1 (issued in Ukraine)",
       de: "B, B1, C, C1 (ukrainische Fahrerlaubnis)"
     },
-    photo: "assets/photo.jpg",
-    cvPdf: "assets/Lebenslauf_Taras_Olenchyn.pdf"
+    photo: "assets/photo.jpg"
   },
 
   summary: {

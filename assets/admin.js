@@ -45,6 +45,63 @@
   };
   const textToB64 = (t) => bytesToB64(new TextEncoder().encode(t));
 
+  /* ---------- CV language versions (cv/cv.json) ---------- */
+  const CV_PATH = "cv/cv.json";
+  const CV_LANGS = [
+    ["de", "🇩🇪 Deutsch", "Lebenslauf_Taras_Olenchyn_DE.pdf"],
+    ["en", "🇬🇧 English", "CV_Taras_Olenchyn_EN.pdf"],
+    ["uk", "🇺🇦 Українська", "Resume_Taras_Olenchyn_UA.pdf"]
+  ];
+  let cv = {};
+  let cvLang = null;
+
+  async function loadCv() {
+    try {
+      const m = await gh(`contents/${CV_PATH}?ref=${BRANCH}`);
+      cv = JSON.parse(b64ToText(m.content) || "{}");
+    } catch (e) { if (e.status === 404) cv = {}; else throw e; }
+    $("#cvlist").innerHTML = CV_LANGS.map(([l, name]) => {
+      const c = cv[l];
+      return `<li>
+        <span class="t"><strong>${name}</strong><small>${c ? `${esc(c.file.split("/").pop())} · оновлено ${esc(c.updated || "")}` : "ще не завантажено"}</small></span>
+        ${c ? `<a class="btn sm ghost" href="${esc(c.file)}" target="_blank" rel="noopener">Відкрити</a>` : ""}
+        <button class="btn sm${c ? "" : " primary"}" data-cv-upload="${l}">${c ? "Замінити" : "Завантажити"}</button>
+        ${c ? `<button class="btn sm danger" data-cv-del="${l}">Прибрати</button>` : ""}
+      </li>`;
+    }).join("");
+  }
+
+  async function uploadCv(f) {
+    if (!f || !cvLang) return;
+    if (!/\.pdf$/i.test(f.name)) return msg("#cv-msg", "Потрібен файл PDF.", "err");
+    if (f.size > MAX) return msg("#cv-msg", "Файл більший за 25 МБ.", "err");
+    const [, name, fileName] = CV_LANGS.find((x) => x[0] === cvLang);
+    try {
+      msg("#cv-msg", `Завантажую ${esc(name)}…`, "ok");
+      const d = new Date();
+      cv[cvLang] = { file: `cv/${fileName}`, updated: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}` };
+      await commit(`Update CV (${cvLang})`, [
+        { path: `cv/${fileName}`, b64: bytesToB64(new Uint8Array(await f.arrayBuffer())) },
+        { path: CV_PATH, b64: textToB64(JSON.stringify(cv, null, 2) + "\n") }
+      ]);
+      msg("#cv-msg", `Готово! ${esc(name)} оновиться на сайті приблизно за 1–2 хвилини.`, "ok");
+      await loadCv();
+    } catch (e) { msg("#cv-msg", `Помилка: ${esc(e.message)}`, "err"); }
+    finally { $("#cvfile").value = ""; cvLang = null; }
+  }
+
+  async function removeCv(l) {
+    const [, name] = CV_LANGS.find((x) => x[0] === l);
+    if (!confirm(`Прибрати резюме «${name}» із сайту?`)) return;
+    try {
+      const file = cv[l].file;
+      delete cv[l];
+      await commit(`Remove CV (${l})`, [{ path: file, b64: null }, { path: CV_PATH, b64: textToB64(JSON.stringify(cv, null, 2) + "\n") }]);
+      msg("#cv-msg", "Прибрано. Сайт оновиться за 1–2 хвилини.", "ok");
+      await loadCv();
+    } catch (e) { msg("#cv-msg", `Помилка: ${esc(e.message)}`, "err"); }
+  }
+
   async function loadState() {
     const tree = await gh(`git/trees/${BRANCH}?recursive=1`);
     files = tree.tree.filter((n) => n.type === "blob" && n.path.startsWith("documents/files/") && !n.path.endsWith(".gitkeep"));
@@ -223,9 +280,10 @@
       await gh("");
       (($("#remember").checked) ? localStorage : sessionStorage).setItem("gh_token", token);
       $("#login").classList.add("hidden");
+      $("#cvbox").classList.remove("hidden");
       $("#editor").classList.remove("hidden");
       $("#docs").classList.remove("hidden");
-      await loadState();
+      await Promise.all([loadCv(), loadState()]);
     } catch (e) {
       token = "";
       localStorage.removeItem("gh_token"); sessionStorage.removeItem("gh_token");
@@ -249,6 +307,13 @@
     if (b.dataset.edit) edit(b.dataset.edit);
     if (b.dataset.del) remove(b.dataset.del);
   });
+
+  $("#cvlist").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.cvUpload) { cvLang = b.dataset.cvUpload; $("#cvfile").click(); }
+    if (b.dataset.cvDel) removeCv(b.dataset.cvDel);
+  });
+  $("#cvfile").onchange = (e) => uploadCv(e.target.files[0]);
 
   if (token) login();
 })();

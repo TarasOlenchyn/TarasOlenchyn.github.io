@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>CV — Taras Olenchyn</title>
+<!-- Printable A4 CV built from assets/data.js. Open cv/print.html?lang=en (or uk / de) and print to PDF. -->
+<style>
+  @page { size: A4; margin: 11mm 14mm 11mm 14mm; }
+  :root { --ink: #1d1f23; --muted: #5d636d; --accent: #23466e; --line: #c9d3df; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 9pt/1.36 "Segoe UI", "Lato", "Helvetica Neue", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { max-width: 178mm; margin: 0 auto; }
+  header { display: flex; justify-content: space-between; gap: 18px; padding-bottom: 10px; border-bottom: 1.6px solid var(--accent); }
+  h1 { margin: 0; font-size: 22pt; line-height: 1.1; color: var(--accent); font-weight: 700; }
+  .headline { margin: 4px 0 10px; color: var(--accent); font-weight: 600; font-size: 10.5pt; }
+  .contact { display: grid; grid-template-columns: 26mm 1fr; gap: 1px 10px; font-size: 9pt; }
+  .contact dt { color: var(--muted); }
+  .contact dd { margin: 0; }
+  .photo { width: 30mm; height: 32mm; object-fit: cover; border-radius: 2px; }
+  h2 { font-size: 10pt; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 10px 0 5px; padding-bottom: 3px; border-bottom: 1px solid var(--line); break-after: avoid; }
+  p { margin: 0; }
+  .comp { display: grid; grid-template-columns: 44mm 1fr; gap: 3px 12px; }
+  .comp b { font-weight: 600; }
+  .row { display: grid; grid-template-columns: 30mm 1fr; gap: 12px; margin-bottom: 5px; break-inside: avoid; }
+  .when { color: var(--muted); font-size: 8.8pt; font-variant-numeric: tabular-nums; }
+  .when span { display: block; }
+  .role { font-weight: 700; }
+  .org { font-style: italic; color: #39414c; }
+  ul { margin: 2px 0 0; padding-left: 14px; }
+  li { margin: 0; }
+  .note { font-size: 8.4pt; color: var(--muted); }
+  .langs { margin: 0; }
+  .foot { display: flex; justify-content: space-between; margin-top: 10px; font-size: 9pt; }
+  @media screen { body { background: #e9ebee; padding: 24px; } .page { background: #fff; padding: 15mm 16mm; max-width: 210mm; box-shadow: 0 4px 20px rgba(0,0,0,.12); } }
+</style>
+</head>
+<body>
+<div class="page" id="cv"></div>
+<script src="../assets/data.js"></script>
+<script>
+(() => {
+  const lang = new URLSearchParams(location.search).get("lang") || "en";
+  const D = window.CV;
+  const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang] ?? o.en ?? o.de);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const S = {
+    uk: { doc: "Резюме", address: "Адреса", phone: "Телефон", email: "E-mail", linkedin: "LinkedIn", born: "Дата народження",
+          profile: "Профіль", comp: "Ключові компетенції", langs: "Мови", core: "Досвід роботи — адміністрування, ІТ та дані",
+          other: "Інший досвід", edu: "Освіта та підвищення кваліфікації", misc: "Інше", license: "Посвідчення водія",
+          present: "дотепер", place: "Гюрт, грудень 2026", web: "Онлайн-версія" },
+    en: { doc: "Curriculum Vitae", address: "Address", phone: "Phone", email: "Email", linkedin: "LinkedIn", born: "Date of birth",
+          profile: "Profile", comp: "Core competencies", langs: "Languages", core: "Professional experience — administration, IT & data",
+          other: "Further experience", edu: "Education & training", misc: "Additional information", license: "Driving licence",
+          present: "present", place: "Hürth, December 2026", web: "Online version" },
+    de: { doc: "Lebenslauf", address: "Adresse", phone: "Telefon", email: "E-Mail", linkedin: "LinkedIn", born: "Geburtsdatum",
+          profile: "Kurzprofil", comp: "Kernkompetenzen", langs: "Sprachen", core: "Berufserfahrung – Verwaltung, IT & Daten",
+          other: "Weitere Berufserfahrung", edu: "Aus- und Weiterbildung", misc: "Sonstiges", license: "Führerschein",
+          present: "heute", place: "Hürth, Dezember 2026", web: "Online-Version" }
+  }[lang];
+  document.documentElement.lang = lang;
+  document.title = `${S.doc} — ${L(D.person.name)}`;
+  const ym = (v) => (v ? `${v.slice(5, 7)}/${v.slice(0, 4)}` : S.present);
+  const per = ([a, b]) => (a === b ? ym(a) : `${ym(a)} – ${ym(b)}`);
+  const p = D.person;
+
+  const exp = (g) => D.experience.filter((e) => e.group === g).map((e) => `
+    <div class="row">
+      <div class="when">${e.periods.map((x) => `<span>${per(x)}</span>`).join("")}</div>
+      <div>
+        <div class="role">${esc(L(e.role))}</div>
+        <div class="org">${esc(L(e.org))}${L(e.place) ? ", " + esc(L(e.place)) : ""}</div>
+        ${(L(e.bullets) || []).length ? `<ul>${L(e.bullets).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+      </div>
+    </div>`).join("");
+
+  document.getElementById("cv").innerHTML = `
+    <header>
+      <div>
+        <h1>${esc(L(p.name))}</h1>
+        <p class="headline">${esc(L(p.headline))}</p>
+        <dl class="contact">
+          <dt>${S.address}</dt><dd>${esc(p.address)}</dd>
+          <dt>${S.phone}</dt><dd>${esc(p.phone)}</dd>
+          <dt>${S.email}</dt><dd>${esc(p.email)}</dd>
+          <dt>${S.linkedin}</dt><dd>linkedin.com/in/tarasolenchyn</dd>
+          <dt>${S.born}</dt><dd>${esc(p.birthdate)}</dd>
+          <dt>${S.web}</dt><dd>tarasolenchyn.github.io</dd>
+        </dl>
+      </div>
+      <img class="photo" src="../${p.photo}" alt="">
+    </header>
+
+    <h2>${S.profile}</h2>
+    <p>${esc(L(D.summary))}</p>
+
+    <h2>${S.comp}</h2>
+    <div class="comp">
+      ${D.skillGroups.map((g) => `<b>${esc(L(g.title))}</b><span>${g.skills.map((s) => esc(L(s.label))).join(", ")}</span>`).join("")}
+    </div>
+
+    <h2>${S.langs}</h2>
+    <p class="langs">${D.languages.map((l) => `${esc(L(l.name))} (${esc(L(l.level))})`).join(" · ")}</p>
+
+    <h2>${S.core}</h2>
+    ${exp("core")}
+
+    <h2>${S.other}</h2>
+    ${exp("other")}
+
+    <h2>${S.edu}</h2>
+    ${D.education.map((e) => `
+      <div class="row">
+        <div class="when">${per(e.period)}</div>
+        <div>
+          <div class="role">${esc(L(e.title))}</div>
+          <div class="org">${esc(L(e.org))}</div>
+          ${e.note ? `<div class="note">${esc(L(e.note))}</div>` : ""}
+        </div>
+      </div>`).join("")}
+
+    <h2>${S.misc}</h2>
+    <div class="foot"><span>${S.license}: ${esc(L(p.license))}</span><span>${S.place}</span></div>`;
+})();
+</script>
+</body>
+</html>
