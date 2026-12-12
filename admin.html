@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Документи — керування</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    body { padding-bottom: 60px; }
+    .adm { width: min(860px, 100% - 32px); margin: 0 auto; padding-top: 40px; }
+    .adm h1 { font: 500 32px/1.2 var(--serif); margin-bottom: 6px; }
+    .adm .muted { color: var(--muted); margin: 0 0 24px; }
+    .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 16px; }
+    .box h2 { font-size: 17px; margin-bottom: 14px; }
+    label { display: grid; gap: 6px; font-size: 13.5px; color: var(--ink-2); }
+    input, select { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; }
+    .row { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); margin-bottom: 12px; }
+    .row.two { grid-template-columns: 1fr 1fr; }
+    .row.one { grid-template-columns: 1fr; }
+    @media (max-width: 640px) { .row, .row.two { grid-template-columns: 1fr; } }
+    .drop { border: 1.5px dashed var(--line); border-radius: 12px; padding: 26px; text-align: center; color: var(--muted); cursor: pointer; margin-bottom: 14px; }
+    .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+    .drop strong { color: var(--ink); }
+    .msg { padding: 10px 14px; border-radius: 10px; font-size: 14px; margin-top: 12px; display: none; }
+    .msg.show { display: block; }
+    .msg.ok { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+    .msg.err { background: #f6e3e1; color: #8a2f25; }
+    .list { list-style: none; margin: 0; padding: 0; }
+    .list li { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+    .list li:first-child { border-top: 0; }
+    .list .t { flex: 1; min-width: 0; display: grid; }
+    .list .t small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .btn.sm { padding: 6px 12px; font-size: 13px; }
+    .btn.danger:hover { border-color: #b4483b; color: #b4483b; }
+    .help { font-size: 14px; color: var(--ink-2); }
+    .help li { margin: 4px 0; }
+    .hidden { display: none !important; }
+    code { background: var(--accent-soft); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+  </style>
+</head>
+<body>
+<div class="adm">
+  <a href="./" class="link-btn">← до сайту</a>
+  <h1 style="margin-top:16px">Розділ «Документи»</h1>
+  <p class="muted">Завантаження сертифікатів, дипломів, подяк і рекомендацій. Після збереження сайт оновлюється приблизно за 1–2 хвилини.</p>
+
+  <!-- Login -->
+  <section class="box" id="login">
+    <h2>Вхід</h2>
+    <p class="help">Потрібен персональний токен GitHub (один раз):</p>
+    <ol class="help">
+      <li>Відкрийте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens → Generate new token</a>.</li>
+      <li><b>Repository access</b> → <i>Only select repositories</i> → <code>TarasOlenchyn.github.io</code>.</li>
+      <li><b>Permissions → Repository permissions → Contents</b> → <i>Read and write</i>.</li>
+      <li>Натисніть <i>Generate token</i>, скопіюйте його і вставте нижче.</li>
+    </ol>
+    <div class="row two" style="align-items:end">
+      <label>Токен GitHub<input type="password" id="token" autocomplete="off" placeholder="github_pat_…"></label>
+      <label style="display:flex;align-items:center;gap:8px;grid-template-columns:none"><input type="checkbox" id="remember" style="width:auto"> Запам’ятати на цьому пристрої</label>
+    </div>
+    <button class="btn primary" id="login-btn">Увійти</button>
+    <div class="msg" id="login-msg"></div>
+  </section>
+
+  <!-- Upload / edit -->
+  <section class="box hidden" id="editor">
+    <h2 id="form-title">Додати документ</h2>
+    <div class="drop" id="drop"><strong>Перетягніть файл сюди</strong> або натисніть, щоб вибрати<br><small>PDF, JPG, PNG, WEBP · до 25 МБ</small></div>
+    <input type="file" id="file" accept=".pdf,.jpg,.jpeg,.png,.webp" class="hidden">
+    <div class="row two">
+      <label>Категорія
+        <select id="category">
+          <option value="certificates">Сертифікати</option>
+          <option value="diplomas">Дипломи</option>
+          <option value="references">Рекомендації / Arbeitszeugnisse</option>
+          <option value="awards">Подяки та нагороди</option>
+          <option value="other">Інше</option>
+        </select>
+      </label>
+      <label>Дата видачі<input type="month" id="date"></label>
+    </div>
+    <div class="row">
+      <label>Назва 🇺🇦 українською<input id="t-uk" placeholder="Сертифікат …"></label>
+      <label>Назва 🇬🇧 англійською<input id="t-en" placeholder="Certificate …"></label>
+      <label>Назва 🇩🇪 німецькою<input id="t-de" placeholder="Zertifikat …"></label>
+    </div>
+    <div class="row one">
+      <label>Ким видано (організація) — необов’язково<input id="issuer" placeholder="напр. DAA Brühl"></label>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn primary" id="save">Зберегти на сайт</button>
+      <button class="btn ghost hidden" id="cancel">Скасувати редагування</button>
+    </div>
+    <div class="msg" id="save-msg"></div>
+  </section>
+
+  <!-- List -->
+  <section class="box hidden" id="docs">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px">
+      <h2 style="margin:0">Завантажені документи</h2>
+      <button class="link-btn" id="logout">Вийти</button>
+    </div>
+    <ul class="list" id="list"></ul>
+    <p class="muted" style="margin:14px 0 0;font-size:13px">Стан публікації: <a href="https://github.com/TarasOlenchyn/TarasOlenchyn.github.io/actions" target="_blank" rel="noopener">GitHub Actions</a></p>
+  </section>
+</div>
+<script src="assets/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+(() => {
+  "use strict";
+  const OWNER = "TarasOlenchyn";
+  const REPO = "TarasOlenchyn.github.io";
+  const BRANCH = "main";
+  const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+  const META_PATH = "documents/meta.json";
+  const CAT_UK = { diplomas: "Дипломи", certificates: "Сертифікати", references: "Рекомендації", awards: "Подяки", other: "Інше" };
+  const MAX = 25 * 1024 * 1024;
+
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let token = localStorage.getItem("gh_token") || sessionStorage.getItem("gh_token") || "";
+  let file = null;
+  let editing = null; // meta key being edited
+  let meta = {};
+  let files = [];
+
+  function msg(id, text, kind) {
+    const el = $(id);
+    el.className = `msg show ${kind}`;
+    el.innerHTML = text;
+  }
+
+  async function gh(path, opts = {}) {
+    const r = await fetch(path.startsWith("http") ? path : `${API}/${path}`, {
+      method: opts.method || "GET",
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: "no-store"
+    });
+    if (!r.ok) {
+      let detail = "";
+      try { detail = (await r.json()).message; } catch {}
+      const e = new Error(`${r.status} ${detail}`); e.status = r.status; throw e;
+    }
+    return r.status === 204 ? null : r.json();
+  }
+
+  const b64ToText = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+  const bytesToB64 = (bytes) => {
+    let s = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(s);
+  };
+  const textToB64 = (t) => bytesToB64(new TextEncoder().encode(t));
+
+  async function loadState() {
+    const tree = await gh(`git/trees/${BRANCH}?recursive=1`);
+    files = tree.tree.filter((n) => n.type === "blob" && n.path.startsWith("documents/files/") && !n.path.endsWith(".gitkeep"));
+    try {
+      const m = await gh(`contents/${META_PATH}?ref=${BRANCH}`);
+      meta = JSON.parse(b64ToText(m.content) || "{}");
+    } catch (e) { if (e.status === 404) meta = {}; else throw e; }
+    renderList();
+  }
+
+  function renderList() {
+    const list = $("#list");
+    if (!files.length) { list.innerHTML = `<li><span class="muted">Поки що немає документів.</span></li>`; return; }
+    list.innerHTML = files.map((f) => {
+      const key = f.path.replace(/^documents\//, "");
+      const m = meta[key] || {};
+      const cat = key.split("/")[1];
+      const title = m.title?.uk || m.title?.de || m.title?.en || key.split("/").pop();
+      return `<li>
+        <span class="t"><strong>${esc(title)}</strong><small>${esc(CAT_UK[cat] || cat)} · ${esc(m.date || "")} · ${esc(key.split("/").pop())}</small></span>
+        <a class="btn sm ghost" href="${esc(f.path)}" target="_blank" rel="noopener">Відкрити</a>
+        <button class="btn sm" data-edit="${esc(key)}">Редагувати</button>
+        <button class="btn sm danger" data-del="${esc(key)}">Видалити</button>
+      </li>`;
+    }).join("");
+  }
+
+  /* One commit with several file changes (Git Data API) */
+  async function commit(message, changes) {
+    const ref = await gh(`git/ref/heads/${BRANCH}`);
+    const base = await gh(`git/commits/${ref.object.sha}`);
+    const tree = [];
+    for (const c of changes) {
+      if (c.b64 === null) { tree.push({ path: c.path, mode: "100644", type: "blob", sha: null }); continue; }
+      const blob = await gh("git/blobs", { method: "POST", body: { content: c.b64, encoding: "base64" } });
+      tree.push({ path: c.path, mode: "100644", type: "blob", sha: blob.sha });
+    }
+    const newTree = await gh("git/trees", { method: "POST", body: { base_tree: base.tree.sha, tree } });
+    const newCommit = await gh("git/commits", { method: "POST", body: { message, tree: newTree.sha, parents: [ref.object.sha] } });
+    await gh(`git/refs/heads/${BRANCH}`, { method: "PATCH", body: { sha: newCommit.sha } });
+  }
+
+  const metaChange = () => ({ path: META_PATH, b64: textToB64(JSON.stringify(meta, null, 2) + "\n") });
+
+  function slugify(s) {
+    const map = { а:"a",б:"b",в:"v",г:"h",ґ:"g",д:"d",е:"e",є:"ie",ж:"zh",з:"z",и:"y",і:"i",ї:"i",й:"i",к:"k",л:"l",м:"m",н:"n",о:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"kh",ц:"ts",ч:"ch",ш:"sh",щ:"shch",ь:"",ю:"iu",я:"ia",ä:"ae",ö:"oe",ü:"ue",ß:"ss" };
+    return s.toLowerCase().split("").map((c) => map[c] ?? c).join("")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+  }
+
+  function readForm() {
+    const title = { uk: $("#t-uk").value.trim(), en: $("#t-en").value.trim(), de: $("#t-de").value.trim() };
+    const issuer = $("#issuer").value.trim();
+    return { title, issuer, date: $("#date").value, category: $("#category").value };
+  }
+
+  function resetForm() {
+    editing = null; file = null;
+    ["#t-uk", "#t-en", "#t-de", "#issuer", "#date"].forEach((s) => ($(s).value = ""));
+    $("#drop").innerHTML = `<strong>Перетягніть файл сюди</strong> або натисніть, щоб вибрати<br><small>PDF, JPG, PNG, WEBP · до 25 МБ</small>`;
+    $("#drop").classList.remove("hidden");
+    $("#category").disabled = false;
+    $("#form-title").textContent = "Додати документ";
+    $("#cancel").classList.add("hidden");
+  }
+
+  function pickFile(f) {
+    if (!f) return;
+    if (!/\.(pdf|jpe?g|png|webp)$/i.test(f.name)) return msg("#save-msg", "Підтримуються лише PDF, JPG, PNG, WEBP.", "err");
+    if (f.size > MAX) return msg("#save-msg", "Файл більший за 25 МБ. Зменште розмір (наприклад, стисніть PDF).", "err");
+    file = f;
+    $("#drop").innerHTML = `<strong>${esc(f.name)}</strong><br><small>${(f.size / 1024 / 1024).toFixed(2)} МБ · натисніть, щоб замінити</small>`;
+    if (!$("#t-uk").value && !$("#t-en").value && !$("#t-de").value) {
+      $("#t-de").placeholder = f.name.replace(/\.[^.]+$/, "");
+    }
+  }
+
+  async function save() {
+    const btn = $("#save");
+    const f = readForm();
+    if (!f.title.uk && !f.title.en && !f.title.de) return msg("#save-msg", "Вкажіть назву хоча б однією мовою (краще — усіма трьома).", "err");
+    btn.disabled = true;
+    try {
+      if (editing) {
+        meta[editing] = { ...(meta[editing] || {}), title: f.title, issuer: f.issuer, date: f.date };
+        msg("#save-msg", "Зберігаю…", "ok");
+        await commit(`Update document info: ${editing}`, [metaChange()]);
+      } else {
+        if (!file) { btn.disabled = false; return msg("#save-msg", "Спершу виберіть файл.", "err"); }
+        const ext = file.name.split(".").pop().toLowerCase().replace("jpeg", "jpg");
+        const base = slugify(f.title.en || f.title.de || f.title.uk || file.name.replace(/\.[^.]+$/, "")) || "document";
+        let name = `${f.date ? f.date + "-" : ""}${base}.${ext}`;
+        let key = `files/${f.category}/${name}`;
+        let n = 2;
+        while (files.some((x) => x.path === `documents/${key}`)) { key = `files/${f.category}/${name.replace(/\.(\w+)$/, `-${n++}.$1`)}`; }
+        msg("#save-msg", "Завантажую файл…", "ok");
+        const b64 = bytesToB64(new Uint8Array(await file.arrayBuffer()));
+        meta[key] = { title: f.title, issuer: f.issuer, date: f.date };
+        await commit(`Add document: ${key}`, [{ path: `documents/${key}`, b64 }, metaChange()]);
+      }
+      msg("#save-msg", `Готово! Документ з’явиться на сайті приблизно за 1–2 хвилини. <a href="https://github.com/${OWNER}/${REPO}/actions" target="_blank" rel="noopener">Стан публікації</a>`, "ok");
+      resetForm();
+      await loadState();
+    } catch (e) {
+      msg("#save-msg", `Помилка: ${esc(e.message)}. Перевірте токен і права доступу (Contents: Read and write).`, "err");
+    } finally { btn.disabled = false; }
+  }
+
+  async function remove(key) {
+    const title = meta[key]?.title?.uk || key.split("/").pop();
+    if (!confirm(`Видалити «${title}» із сайту?`)) return;
+    try {
+      delete meta[key];
+      await commit(`Remove document: ${key}`, [{ path: `documents/${key}`, b64: null }, metaChange()]);
+      msg("#save-msg", "Документ видалено. Сайт оновиться за 1–2 хвилини.", "ok");
+      await loadState();
+    } catch (e) { msg("#save-msg", `Помилка: ${esc(e.message)}`, "err"); }
+  }
+
+  function edit(key) {
+    editing = key;
+    const m = meta[key] || {};
+    $("#t-uk").value = m.title?.uk || ""; $("#t-en").value = m.title?.en || ""; $("#t-de").value = m.title?.de || "";
+    $("#issuer").value = typeof m.issuer === "string" ? m.issuer : (m.issuer?.de || m.issuer?.en || m.issuer?.uk || "");
+    $("#date").value = m.date || "";
+    $("#category").value = key.split("/")[1]; $("#category").disabled = true;
+    $("#drop").classList.add("hidden");
+    $("#form-title").textContent = `Редагувати: ${key.split("/").pop()}`;
+    $("#cancel").classList.remove("hidden");
+    $("#editor").scrollIntoView({ behavior: "smooth" });
+  }
+
+  async function login() {
+    token = $("#token").value.trim() || token;
+    if (!token) return msg("#login-msg", "Вставте токен.", "err");
+    try {
+      await gh("");
+      (($("#remember").checked) ? localStorage : sessionStorage).setItem("gh_token", token);
+      $("#login").classList.add("hidden");
+      $("#editor").classList.remove("hidden");
+      $("#docs").classList.remove("hidden");
+      await loadState();
+    } catch (e) {
+      token = "";
+      localStorage.removeItem("gh_token"); sessionStorage.removeItem("gh_token");
+      msg("#login-msg", `Не вдалося увійти (${esc(e.message)}). Перевірте токен.`, "err");
+    }
+  }
+
+  $("#login-btn").onclick = login;
+  $("#token").addEventListener("keydown", (e) => e.key === "Enter" && login());
+  $("#logout").onclick = () => { localStorage.removeItem("gh_token"); sessionStorage.removeItem("gh_token"); location.reload(); };
+  $("#save").onclick = save;
+  $("#cancel").onclick = resetForm;
+  const drop = $("#drop");
+  drop.onclick = () => $("#file").click();
+  $("#file").onchange = (e) => pickFile(e.target.files[0]);
+  drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); pickFile(e.dataTransfer.files[0]); });
+  $("#list").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.edit) edit(b.dataset.edit);
+    if (b.dataset.del) remove(b.dataset.del);
+  });
+
+  if (token) login();
+})();
