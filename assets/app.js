@@ -440,14 +440,40 @@
       }).join("")}</div>` : `<div class="docs-empty reveal">${icon("file", "i big")}<p>${esc(t.docsEmpty)}</p></div>`}`;
   }
 
+  /* Documents = files in documents/files/<category>/ of the GitHub repo
+     (listed live via the public GitHub API, so files uploaded on github.com appear at once)
+     + optional titles/dates from documents/meta.json. If the API is unreachable, meta.json alone is used. */
+  const REPO_API = "https://api.github.com/repos/TarasOlenchyn/TarasOlenchyn.github.io/git/trees/main?recursive=1";
+  const DOC_EXT = { pdf: "pdf", jpg: "image", jpeg: "image", png: "image", webp: "image", gif: "image" };
+
   async function loadDocs() {
-    try {
-      const r = await fetch("documents/index.json", { cache: "no-cache" });
-      if (!r.ok) throw 0;
-      const j = await r.json();
-      const href = (p) => "documents/" + p.split("/").map(encodeURIComponent).join("/");
-      state.docs = (j.items || []).map((d) => ({ ...d, url: href(d.path), thumbUrl: d.thumb ? href(d.thumb) : "" }));
-    } catch { state.docs = []; }
+    const [meta, tree] = await Promise.all([
+      fetch("documents/meta.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      fetch(REPO_API).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ]);
+    let keys = tree?.tree
+      ? tree.tree.filter((n) => n.type === "blob" && n.path.startsWith("documents/files/")).map((n) => n.path.slice(10))
+      : Object.keys(meta).filter((k) => k.startsWith("files/"));
+    keys = keys.filter((k) => DOC_EXT[k.split(".").pop().toLowerCase()]);
+    const href = (p) => "documents/" + p.split("/").map(encodeURIComponent).join("/");
+    const items = keys.map((k) => {
+      const m = meta[k] || {};
+      const parts = k.split("/");
+      let stem = parts[parts.length - 1].replace(/\.[^.]+$/, "");
+      let date = m.date || "";
+      const dm = stem.match(/^(\d{4})-(\d{2})[-_ ]?(.*)$/);
+      if (dm) { date ||= `${dm[1]}-${dm[2]}`; stem = dm[3] || stem; }
+      const name = stem.replace(/[_-]+/g, " ").trim();
+      return {
+        path: k, url: href(k), thumbUrl: m.thumb ? href(m.thumb) : "",
+        type: DOC_EXT[k.split(".").pop().toLowerCase()],
+        category: CATS.includes(parts[1]) ? parts[1] : "other",
+        name: name.charAt(0).toUpperCase() + name.slice(1),
+        title: m.title || {}, issuer: m.issuer || "", date, order: m.order || 0
+      };
+    });
+    state.docs = CATS.flatMap((c) => items.filter((d) => d.category === c)
+      .sort((a, b) => b.order - a.order || (b.date || "").localeCompare(a.date || "")));
     renderDocs(); observeReveal();
   }
 

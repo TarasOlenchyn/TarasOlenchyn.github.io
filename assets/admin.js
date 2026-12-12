@@ -87,6 +87,37 @@
     await gh(`git/refs/heads/${BRANCH}`, { method: "PATCH", body: { sha: newCommit.sha } });
   }
 
+  /* Small JPG preview: first PDF page (pdf.js) or downscaled image. Returns base64 or "" on failure. */
+  async function makeThumb(f) {
+    try {
+      const W = 480;
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      if (/\.pdf$/i.test(f.name)) {
+        const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+        pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+        const pdf = await pdfjs.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
+        const page = await pdf.getPage(1);
+        const vp0 = page.getViewport({ scale: 1 });
+        const vp = page.getViewport({ scale: W / vp0.width });
+        canvas.width = Math.round(vp.width); canvas.height = Math.round(vp.height);
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      } else {
+        const bmp = await createImageBitmap(f);
+        const s = Math.min(1, W / bmp.width);
+        canvas.width = Math.round(bmp.width * s); canvas.height = Math.round(bmp.height * s);
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      }
+      return canvas.toDataURL("image/jpeg", 0.8).split(",")[1];
+    } catch (e) {
+      console.warn("thumbnail skipped", e);
+      return "";
+    }
+  }
+  const thumbPath = (key) => `thumbs/${key.replace(/\//g, "__")}.jpg`;
+
   const metaChange = () => ({ path: META_PATH, b64: textToB64(JSON.stringify(meta, null, 2) + "\n") });
 
   function slugify(s) {
@@ -142,8 +173,12 @@
         while (files.some((x) => x.path === `documents/${key}`)) { key = `files/${f.category}/${name.replace(/\.(\w+)$/, `-${n++}.$1`)}`; }
         msg("#save-msg", "Завантажую файл…", "ok");
         const b64 = bytesToB64(new Uint8Array(await file.arrayBuffer()));
+        const thumb = await makeThumb(file);
         meta[key] = { title: f.title, issuer: f.issuer, date: f.date };
-        await commit(`Add document: ${key}`, [{ path: `documents/${key}`, b64 }, metaChange()]);
+        const changes = [{ path: `documents/${key}`, b64 }];
+        if (thumb) { meta[key].thumb = thumbPath(key); changes.push({ path: `documents/${thumbPath(key)}`, b64: thumb }); }
+        changes.push(metaChange());
+        await commit(`Add document: ${key}`, changes);
       }
       msg("#save-msg", `Готово! Документ з’явиться на сайті приблизно за 1–2 хвилини. <a href="https://github.com/${OWNER}/${REPO}/actions" target="_blank" rel="noopener">Стан публікації</a>`, "ok");
       resetForm();
@@ -157,8 +192,12 @@
     const title = meta[key]?.title?.uk || key.split("/").pop();
     if (!confirm(`Видалити «${title}» із сайту?`)) return;
     try {
+      const thumb = meta[key]?.thumb;
       delete meta[key];
-      await commit(`Remove document: ${key}`, [{ path: `documents/${key}`, b64: null }, metaChange()]);
+      const changes = [{ path: `documents/${key}`, b64: null }];
+      if (thumb) changes.push({ path: `documents/${thumb}`, b64: null });
+      changes.push(metaChange());
+      await commit(`Remove document: ${key}`, changes);
       msg("#save-msg", "Документ видалено. Сайт оновиться за 1–2 хвилини.", "ok");
       await loadState();
     } catch (e) { msg("#save-msg", `Помилка: ${esc(e.message)}`, "err"); }
