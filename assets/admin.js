@@ -23,7 +23,8 @@
   }
 
   async function gh(path, opts = {}) {
-    const r = await fetch(path.startsWith("http") ? path : `${API}/${path}`, {
+    const url = path.startsWith("http") ? path : path ? `${API}/${path}` : API; // no trailing slash: GitHub redirects it and the browser blocks that
+    const r = await fetch(url, {
       method: opts.method || "GET",
       headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
       body: opts.body ? JSON.stringify(opts.body) : undefined,
@@ -274,7 +275,7 @@
   }
 
   async function login() {
-    token = $("#token").value.trim() || token;
+    token = $("#token").value.replace(/\s+/g, "") || token;
     if (!token) return msg("#login-msg", "Вставте токен.", "err");
     try {
       await gh("");
@@ -287,7 +288,10 @@
     } catch (e) {
       token = "";
       localStorage.removeItem("gh_token"); sessionStorage.removeItem("gh_token");
-      msg("#login-msg", `Не вдалося увійти (${esc(e.message)}). Перевірте токен.`, "err");
+      const why = e.status === 401 ? "токен недійсний або скопійований не повністю"
+        : e.status === 403 || e.status === 404 ? "у токена немає доступу до репозиторію TarasOlenchyn.github.io (перевірте Repository access і Contents: Read and write)"
+        : `немає з’єднання з GitHub (${esc(e.message)})`;
+      msg("#login-msg", `Не вдалося увійти: ${why}.`, "err");
     }
   }
 
