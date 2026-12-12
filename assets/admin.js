@@ -15,6 +15,16 @@
   let editing = null; // meta key being edited
   let meta = {};
   let files = [];
+  // Documents on request: when documents/access.json has an endpoint, the files live in a private
+  // Google Drive folder (Apps Script, see apps-script/README.md); the repo keeps only titles and blurred previews.
+  let endpoint = "";
+  let adminKey = localStorage.getItem("doc_admin_key") || "";
+  const driveApi = async (body) => {
+    const r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...body, key: adminKey }) });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error === "bad_admin_key" ? "невірний ключ адміністратора документів" : j.error);
+    return j;
+  };
 
   function msg(id, text, kind) {
     const el = $(id);
@@ -104,8 +114,19 @@
   }
 
   async function loadState() {
-    const tree = await gh(`git/trees/${BRANCH}?recursive=1`);
-    files = tree.tree.filter((n) => n.type === "blob" && n.path.startsWith("documents/files/") && !n.path.endsWith(".gitkeep"));
+    try {
+      const a = await gh(`contents/documents/access.json?ref=${BRANCH}`);
+      endpoint = String(JSON.parse(b64ToText(a.content) || "{}").endpoint || "").trim();
+    } catch { endpoint = ""; }
+    $("#drivebox").classList.toggle("hidden", !endpoint);
+    $("#adminkey").value = adminKey;
+    if (endpoint) {
+      const c = await fetch(`${endpoint}?action=catalog`).then((r) => r.json());
+      files = (c.files || []).map((f) => ({ path: `documents/${f.path}` }));
+    } else {
+      const tree = await gh(`git/trees/${BRANCH}?recursive=1`);
+      files = tree.tree.filter((n) => n.type === "blob" && n.path.startsWith("documents/files/") && !n.path.endsWith(".gitkeep"));
+    }
     try {
       const m = await gh(`contents/${META_PATH}?ref=${BRANCH}`);
       meta = JSON.parse(b64ToText(m.content) || "{}");
@@ -123,7 +144,7 @@
       const title = m.title?.uk || m.title?.de || m.title?.en || key.split("/").pop();
       return `<li>
         <span class="t"><strong>${esc(title)}</strong><small>${esc(CAT_UK[cat] || cat)} · ${esc(m.date || "")} · ${esc(key.split("/").pop())}</small></span>
-        <a class="btn sm ghost" href="${esc(f.path)}" target="_blank" rel="noopener">Відкрити</a>
+        ${endpoint ? "" : `<a class="btn sm ghost" href="${esc(f.path)}" target="_blank" rel="noopener">Відкрити</a>`}
         <button class="btn sm" data-edit="${esc(key)}">Редагувати</button>
         <button class="btn sm danger" data-del="${esc(key)}">Видалити</button>
       </li>`;
@@ -173,6 +194,21 @@
       console.warn("thumbnail skipped", e);
       return "";
     }
+  }
+  /* Public preview for documents on request: tiny copy, scaled up and blurred, so nothing can be read from it */
+  async function blurThumb(b64) {
+    try {
+      const img = await createImageBitmap(await (await fetch(`data:image/jpeg;base64,${b64}`)).blob());
+      const small = document.createElement("canvas");
+      small.width = 24; small.height = Math.max(1, Math.round(24 * img.height / img.width));
+      small.getContext("2d").drawImage(img, 0, 0, small.width, small.height);
+      const big = document.createElement("canvas");
+      big.width = 240; big.height = Math.round(240 * img.height / img.width);
+      const ctx = big.getContext("2d");
+      ctx.filter = "blur(6px)";
+      ctx.drawImage(small, -8, -8, big.width + 16, big.height + 16);
+      return big.toDataURL("image/jpeg", 0.7).split(",")[1];
+    } catch { return ""; }
   }
   const thumbPath = (key) => `thumbs/${key.replace(/\//g, "__")}.jpg`;
 
@@ -233,8 +269,16 @@
         const b64 = bytesToB64(new Uint8Array(await file.arrayBuffer()));
         const thumb = await makeThumb(file);
         meta[key] = { title: f.title, issuer: f.issuer, date: f.date };
-        const changes = [{ path: `documents/${key}`, b64 }];
-        if (thumb) { meta[key].thumb = thumbPath(key); changes.push({ path: `documents/${thumbPath(key)}`, b64: thumb }); }
+        const changes = [];
+        if (endpoint) {
+          if (!adminKey) throw new Error("вкажіть ключ адміністратора документів (блок «Приватне сховище»)");
+          await driveApi({ action: "admin_upload", path: key, b64, mime: file.type || "application/pdf", thumb });
+          const blurred = thumb && (await blurThumb(thumb));
+          if (blurred) { meta[key].thumb = thumbPath(key); changes.push({ path: `documents/${thumbPath(key)}`, b64: blurred }); }
+        } else {
+          changes.push({ path: `documents/${key}`, b64 });
+          if (thumb) { meta[key].thumb = thumbPath(key); changes.push({ path: `documents/${thumbPath(key)}`, b64: thumb }); }
+        }
         changes.push(metaChange());
         await commit(`Add document: ${key}`, changes);
       }
@@ -251,8 +295,9 @@
     if (!confirm(`Видалити «${title}» із сайту?`)) return;
     try {
       const thumb = meta[key]?.thumb;
+      if (endpoint) await driveApi({ action: "admin_delete", path: key });
       delete meta[key];
-      const changes = [{ path: `documents/${key}`, b64: null }];
+      const changes = endpoint ? [] : [{ path: `documents/${key}`, b64: null }];
       if (thumb) changes.push({ path: `documents/${thumb}`, b64: null });
       changes.push(metaChange());
       await commit(`Remove document: ${key}`, changes);
@@ -297,6 +342,14 @@
     }
   }
 
+  $("#adminkey-save").onclick = async () => {
+    adminKey = $("#adminkey").value.trim();
+    try {
+      await driveApi({ action: "admin_check" });
+      localStorage.setItem("doc_admin_key", adminKey);
+      msg("#drive-msg", "Ключ прийнято.", "ok");
+    } catch (e) { msg("#drive-msg", `Помилка: ${esc(e.message)}`, "err"); }
+  };
   $("#login-btn").onclick = login;
   $("#token").addEventListener("keydown", (e) => e.key === "Enter" && login());
   $("#logout").onclick = () => { localStorage.removeItem("gh_token"); sessionStorage.removeItem("gh_token"); location.reload(); };

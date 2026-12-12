@@ -41,6 +41,33 @@
       prev: "Попередній",
       next: "Наступний",
       pdfFallback: "Якщо документ не відображається, відкрийте його в новій вкладці.",
+      acc: {
+        intro: "Скан-копії моїх документів я надаю на запит — так я дбаю про захист особистих даних.",
+        lockedTitle: "Документи доступні на запит",
+        lockedText: "Залиште, будь ласка, своє ім’я та електронну адресу. Щойно я підтверджу запит, ви отримаєте лист з особистим посиланням для перегляду (діє 7 днів).",
+        requestBtn: "Запросити доступ",
+        formTitle: "Запит на доступ до документів",
+        formIntro: "Дякую за інтерес до моєї кандидатури! Будь ласка, представтеся — після підтвердження я надішлю вам посилання на документи.",
+        name: "Ваше ім’я", company: "Компанія / організація", email: "Електронна пошта", message: "Повідомлення",
+        optional: "необов’язково", required: "обов’язкове поле",
+        messagePh: "Наприклад: вакансія, на яку ви розглядаєте мою кандидатуру",
+        privacy: "Ваші дані використовуються лише для розгляду цього запиту й нікому не передаються.",
+        send: "Надіслати запит", sending: "Надсилаю…", cancel: "Скасувати",
+        errName: "Будь ласка, вкажіть ваше ім’я.",
+        errEmail: "Будь ласка, вкажіть коректну електронну адресу.",
+        errDuplicate: "Запит із цієї адреси вже надіслано. Дякую за терпіння — я відповім найближчим часом.",
+        errBusy: "Зараз надходить забагато запитів. Будь ласка, спробуйте трохи пізніше.",
+        errSend: (m) => `На жаль, не вдалося надіслати запит. Будь ласка, спробуйте ще раз або напишіть мені на ${m}.`,
+        sentTitle: "Дякую! Запит надіслано",
+        sent: (n, m) => `${n}, дякую за ваш запит. Щойно я його підтверджу, на адресу ${m} надійде лист із посиланням на документи.`,
+        done: "Зрозуміло",
+        granted: (n, d) => `${n ? n + ", вітаю! " : ""}Доступ до документів надано до ${d}. Дякую за інтерес до моєї кандидатури!`,
+        expired: "Термін дії вашого посилання минув. Ви можете надіслати новий запит — я з радістю його розгляну.",
+        invalid: "Посилання недійсне або доступ уже закрито. Ви можете надіслати новий запит.",
+        loading: "Завантажую документ…",
+        loadErr: "Не вдалося завантажити документ. Спробуйте ще раз трохи пізніше.",
+        locked: "Доступ на запит"
+      },
       email: "Електронна пошта",
       phone: "Телефон",
       address: "Адреса",
@@ -89,6 +116,33 @@
       prev: "Previous",
       next: "Next",
       pdfFallback: "If the document does not display, open it in a new tab.",
+      acc: {
+        intro: "To protect my personal data, I share scanned copies of my documents on request.",
+        lockedTitle: "Documents available on request",
+        lockedText: "Please leave your name and e-mail address. As soon as I confirm your request, you will receive an e-mail with a personal link to view them (valid for 7 days).",
+        requestBtn: "Request access",
+        formTitle: "Request access to documents",
+        formIntro: "Thank you for your interest in my application! Please introduce yourself — once I confirm, I will send you a link to the documents.",
+        name: "Your name", company: "Company / organisation", email: "E-mail", message: "Message",
+        optional: "optional", required: "required",
+        messagePh: "For example: the position you are considering me for",
+        privacy: "Your details are used only to process this request and are never shared.",
+        send: "Send request", sending: "Sending…", cancel: "Cancel",
+        errName: "Please enter your name.",
+        errEmail: "Please enter a valid e-mail address.",
+        errDuplicate: "A request from this address has already been sent. Thank you for your patience — I will reply shortly.",
+        errBusy: "There are too many requests right now. Please try again a little later.",
+        errSend: (m) => `Unfortunately, the request could not be sent. Please try again or write to me at ${m}.`,
+        sentTitle: "Thank you! Your request has been sent",
+        sent: (n, m) => `Thank you, ${n}. As soon as I confirm your request, you will receive an e-mail at ${m} with a link to the documents.`,
+        done: "OK",
+        granted: (n, d) => `${n ? "Welcome, " + n + "! " : ""}You have access to my documents until ${d}. Thank you for your interest in my application!`,
+        expired: "Your link has expired. You are welcome to send a new request — I will be glad to review it.",
+        invalid: "This link is not valid or access has been closed. You are welcome to send a new request.",
+        loading: "Loading document…",
+        loadErr: "The document could not be loaded. Please try again a little later.",
+        locked: "On request"
+      },
       email: "Email",
       phone: "Phone",
       address: "Address",
@@ -137,6 +191,33 @@
       prev: "Zurück",
       next: "Weiter",
       pdfFallback: "Falls das Dokument nicht angezeigt wird, öffnen Sie es in einem neuen Tab.",
+      acc: {
+        intro: "Zum Schutz meiner persönlichen Daten stelle ich Kopien meiner Unterlagen gerne auf Anfrage zur Verfügung.",
+        lockedTitle: "Unterlagen auf Anfrage",
+        lockedText: "Bitte hinterlassen Sie Ihren Namen und Ihre E-Mail-Adresse. Sobald ich Ihre Anfrage bestätigt habe, erhalten Sie eine E-Mail mit einem persönlichen Link (7 Tage gültig).",
+        requestBtn: "Zugang anfragen",
+        formTitle: "Zugang zu meinen Unterlagen anfragen",
+        formIntro: "Vielen Dank für Ihr Interesse an meiner Bewerbung! Bitte stellen Sie sich kurz vor — nach meiner Bestätigung sende ich Ihnen den Link zu den Unterlagen.",
+        name: "Ihr Name", company: "Unternehmen / Organisation", email: "E-Mail-Adresse", message: "Nachricht",
+        optional: "optional", required: "Pflichtfeld",
+        messagePh: "Zum Beispiel: die Stelle, für die Sie mich in Betracht ziehen",
+        privacy: "Ihre Angaben werden ausschließlich zur Bearbeitung dieser Anfrage verwendet und nicht weitergegeben.",
+        send: "Anfrage senden", sending: "Wird gesendet…", cancel: "Abbrechen",
+        errName: "Bitte geben Sie Ihren Namen an.",
+        errEmail: "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+        errDuplicate: "Von dieser Adresse wurde bereits eine Anfrage gesendet. Vielen Dank für Ihre Geduld — ich melde mich in Kürze.",
+        errBusy: "Derzeit gehen sehr viele Anfragen ein. Bitte versuchen Sie es etwas später erneut.",
+        errSend: (m) => `Die Anfrage konnte leider nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie mir an ${m}.`,
+        sentTitle: "Vielen Dank! Ihre Anfrage wurde gesendet",
+        sent: (n, m) => `Vielen Dank, ${n}. Sobald ich Ihre Anfrage bestätigt habe, erhalten Sie an ${m} eine E-Mail mit dem Link zu den Unterlagen.`,
+        done: "Schließen",
+        granted: (n, d) => `${n ? "Willkommen, " + n + "! " : ""}Sie haben bis zum ${d} Zugang zu meinen Unterlagen. Vielen Dank für Ihr Interesse an meiner Bewerbung!`,
+        expired: "Ihr Link ist abgelaufen. Gerne können Sie eine neue Anfrage senden — ich prüfe sie umgehend.",
+        invalid: "Dieser Link ist ungültig oder der Zugang wurde beendet. Gerne können Sie eine neue Anfrage senden.",
+        loading: "Dokument wird geladen…",
+        loadErr: "Das Dokument konnte nicht geladen werden. Bitte versuchen Sie es später erneut.",
+        locked: "Auf Anfrage"
+      },
       email: "E-Mail",
       phone: "Telefon",
       address: "Adresse",
@@ -160,8 +241,19 @@
     lang: detectLang(),
     view: VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "profile",
     filter: { type: "all" }, docCat: "all", docs: [], docsLoaded: false,
-    cv: {}, viewer: -1, expanded: new Set()
+    cv: {}, viewer: -1, expanded: new Set(),
+    // documents on request: endpoint = Google Apps Script web app (documents/access.json); empty → open documents
+    acc: { endpoint: "", token: "", status: "", exp: 0, name: "", form: null }
   };
+
+  /* a personal link from the approval e-mail: ?access=TOKEN → remember it, then tidy the address bar */
+  (() => {
+    const u = new URL(location.href), tok = u.searchParams.get("access");
+    try {
+      if (tok) { localStorage.setItem("doc_access", tok); u.searchParams.delete("access"); history.replaceState(null, "", u); }
+      state.acc.token = localStorage.getItem("doc_access") || "";
+    } catch { state.acc.token = tok || ""; }
+  })();
 
   function detectLang() {
     const q = new URLSearchParams(location.search).get("lang");
@@ -219,7 +311,8 @@
     right: '<path d="M9 6l6 6-6 6"/>',
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-    chevron: '<path d="M6 9l6 6 6-6"/>'
+    chevron: '<path d="M6 9l6 6 6-6"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
   const icon = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
 
@@ -427,11 +520,11 @@
     const grid = list.length ? `<div class="doc-grid">${list.map((d) => {
       const i = state.docs.indexOf(d);
       return `
-        <button class="doc" data-doc="${i}">
+        <button class="doc${d.locked ? " locked" : ""}" data-doc="${i}">
           <span class="doc-thumb ${d.type}">
-            ${d.thumbUrl || d.type === "image"
-              ? `<img src="${esc(d.thumbUrl || d.url)}" alt="" loading="lazy">${d.type === "pdf" ? '<b class="badge">PDF</b>' : ""}`
-              : `${icon("file", "i big")}<b>PDF</b>`}
+            ${d.thumbUrl || (d.type === "image" && d.url)
+              ? `<img src="${esc(d.thumbUrl || d.url)}" alt="" loading="lazy">${d.locked ? `<b class="badge lock">${icon("lock")}${esc(t.acc.locked)}</b>` : d.type === "pdf" ? '<b class="badge">PDF</b>' : ""}`
+              : `${icon(d.locked ? "lock" : "file", "i big")}<b>${d.locked ? esc(t.acc.locked) : "PDF"}</b>`}
           </span>
           <span class="doc-info">
             <span class="doc-cat">${esc(t.cats[d.category] || d.category)}</span>
@@ -441,7 +534,21 @@
         </button>`;
     }).join("")}</div>`
       : state.docsLoaded ? `<div class="docs-empty">${icon("file", "i big")}<p>${esc(t.docsEmpty)}</p></div>` : `<div class="docs-empty"><span class="spinner"></span></div>`;
-    return `${head(t.docsTitle, t.docsIntro)}${chips ? `<div class="filters">${chips}</div>` : ""}${grid}`;
+    return `${head(t.docsTitle, state.acc.endpoint ? t.acc.intro : t.docsIntro)}${accessBanner()}${chips ? `<div class="filters">${chips}</div>` : ""}${grid}`;
+  }
+
+  const fmtDay = (ms) => new Date(ms).toLocaleDateString({ uk: "uk-UA", en: "en-GB", de: "de-DE" }[state.lang], { day: "numeric", month: "long", year: "numeric" });
+
+  function accessBanner() {
+    const a = state.acc, t = T().acc;
+    if (!a.endpoint || !state.docsLoaded) return "";
+    if (a.status === "granted") return `<div class="acc-banner ok">${icon("shield")}<p>${esc(t.granted(a.name, fmtDay(a.exp)))}</p></div>`;
+    const note = a.status === "expired" ? t.expired : a.status === "invalid" ? t.invalid : "";
+    return `<div class="acc-banner">
+        <span class="acc-ic">${icon("lock")}</span>
+        <div><h3>${esc(t.lockedTitle)}</h3>${note ? `<p class="acc-note">${esc(note)}</p>` : ""}<p>${esc(t.lockedText)}</p></div>
+        <button class="btn primary" data-acc="open">${icon("mail")}<span>${esc(t.requestBtn)}</span></button>
+      </div>`;
   }
 
   /* Documents = files in documents/files/<category>/ of the GitHub repo
@@ -451,14 +558,37 @@
   const DOC_EXT = { pdf: "pdf", jpg: "image", jpeg: "image", png: "image", webp: "image", gif: "image" };
   const href = (p) => "documents/" + p.split("/").map(encodeURIComponent).join("/");
 
+  const api = (params) => fetch(`${state.acc.endpoint}?${new URLSearchParams(params)}`).then((r) => r.json());
+  const apiPost = (body) => fetch(state.acc.endpoint, {
+    method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body)
+  }).then((r) => r.json());
+
   async function loadDocs() {
-    const [meta, tree] = await Promise.all([
+    const [meta, cfg] = await Promise.all([
       fetch("documents/meta.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetch(REPO_API).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      fetch("documents/access.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     ]);
-    let keys = tree?.tree
-      ? tree.tree.filter((n) => n.type === "blob" && n.path.startsWith("documents/files/")).map((n) => n.path.slice(10))
-      : Object.keys(meta).filter((k) => k.startsWith("files/"));
+    const a = state.acc;
+    a.endpoint = String(cfg.endpoint || "").trim();
+    let keys = null, granted = null;
+    if (a.endpoint) {
+      // documents live in a private Google Drive folder; the list is public, the files only with an approved link
+      const [cat, list] = await Promise.all([
+        api({ action: "catalog" }).catch(() => null),
+        a.token ? api({ action: "list", token: a.token }).catch(() => null) : null
+      ]);
+      if (list?.ok) { granted = list; Object.assign(a, { status: "granted", exp: list.exp, name: list.name }); }
+      else if (list && (list.error === "expired" || list.error === "invalid")) {
+        a.status = list.error; a.token = "";
+        try { localStorage.removeItem("doc_access"); } catch {}
+      }
+      keys = granted ? granted.files.map((f) => f.path) : cat?.ok ? cat.files.map((f) => f.path) : null;
+    } else {
+      const tree = await fetch(REPO_API).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      if (tree?.tree) keys = tree.tree.filter((n) => n.type === "blob" && n.path.startsWith("documents/files/")).map((n) => n.path.slice(10));
+    }
+    keys ||= Object.keys(meta).filter((k) => k.startsWith("files/"));
+    const byPath = new Map((granted?.files || []).map((f) => [f.path, f]));
     keys = keys.filter((k) => DOC_EXT[k.split(".").pop().toLowerCase()]);
     const items = keys.map((k) => {
       const m = meta[k] || {};
@@ -468,8 +598,10 @@
       const dm = stem.match(/^(\d{4})-(\d{2})[-_ ]?(.*)$/);
       if (dm) { date ||= `${dm[1]}-${dm[2]}`; stem = dm[3] || stem; }
       const name = stem.replace(/[_-]+/g, " ").trim();
+      const g = byPath.get(k);
       return {
-        path: k, url: href(k), thumbUrl: m.thumb ? href(m.thumb) : "",
+        path: k, url: a.endpoint ? "" : href(k), fileId: g?.id || "", locked: !!a.endpoint && !g,
+        thumbUrl: g?.thumb || (m.thumb ? href(m.thumb) : ""),
         type: DOC_EXT[k.split(".").pop().toLowerCase()],
         category: CATS.includes(parts[1]) ? parts[1] : "other",
         name: name.charAt(0).toUpperCase() + name.slice(1),
@@ -495,28 +627,131 @@
   }
 
   /* ---------- viewer ---------- */
+  /* a document from Google Drive, fetched in parts and kept as a local blob: URL */
+  async function fetchDoc(d) {
+    if (d.url || d.loading) return;
+    d.loading = true; d.failed = false;
+    try {
+      const chunks = [];
+      let part = 0, parts = 1, mime = "application/pdf";
+      do {
+        const r = await api({ action: "file", token: state.acc.token, id: d.fileId, part });
+        if (!r.ok) throw new Error(r.error);
+        parts = r.parts; mime = r.mime;
+        chunks.push(Uint8Array.from(atob(r.data), (c) => c.charCodeAt(0)));
+      } while (++part < parts);
+      d.url = URL.createObjectURL(new Blob(chunks, { type: mime }));
+    } catch (e) {
+      console.warn(e); d.failed = true;
+    } finally { d.loading = false; }
+    const i = state.docs.indexOf(d);
+    if (state.viewer === i && $("#viewer").open) openViewer(i);
+  }
+
   function openViewer(i) {
-    state.viewer = i;
     const d = state.docs[i], t = T(), dlg = $("#viewer");
-    const body = d.type === "image"
+    if (d.locked) return openRequest();
+    state.viewer = i;
+    if (!d.url && d.fileId) fetchDoc(d);
+    const fname = d.path.split("/").pop();
+    const body = !d.url
+      ? `<div class="v-wait">${d.failed ? `${icon("file", "i big")}<p>${esc(t.acc.loadErr)}</p>` : `<span class="spinner"></span><p>${esc(t.acc.loading)}</p>`}</div>`
+      : d.type === "image"
       ? `<img src="${esc(d.url)}" alt="${esc(docTitle(d))}">`
       : `<iframe src="${esc(d.url)}#view=FitH" title="${esc(docTitle(d))}"></iframe><p class="pdf-hint">${esc(t.pdfFallback)}</p>`;
     dlg.innerHTML = `
       <div class="v-bar">
         <div class="v-title"><span class="doc-cat">${esc(t.cats[d.category] || "")}</span><strong>${esc(docTitle(d))}</strong>${docMeta(d) ? `<small>${esc(docMeta(d))}</small>` : ""}</div>
         <div class="v-actions">
-          <a class="icon-btn" href="${esc(d.url)}" target="_blank" rel="noopener" title="${esc(t.open)}" aria-label="${esc(t.open)}">${icon("ext")}</a>
-          <a class="icon-btn" href="${esc(d.url)}" download title="${esc(t.download)}" aria-label="${esc(t.download)}">${icon("download")}</a>
+          ${d.url ? `<a class="icon-btn" href="${esc(d.url)}" target="_blank" rel="noopener" title="${esc(t.open)}" aria-label="${esc(t.open)}">${icon("ext")}</a>
+          <a class="icon-btn" href="${esc(d.url)}" download="${esc(fname)}" title="${esc(t.download)}" aria-label="${esc(t.download)}">${icon("download")}</a>` : ""}
           <button class="icon-btn" data-v="close" title="${esc(t.close)}" aria-label="${esc(t.close)}">${icon("x")}</button>
         </div>
       </div>
       <div class="v-body ${d.type}">${body}</div>
-      ${state.docs.length > 1 ? `
+      ${viewable().length > 1 ? `
         <button class="v-nav prev" data-v="prev" aria-label="${esc(t.prev)}">${icon("left")}</button>
         <button class="v-nav next" data-v="next" aria-label="${esc(t.next)}">${icon("right")}</button>` : ""}`;
     if (!dlg.open) dlg.showModal();
   }
-  const stepViewer = (s) => openViewer((state.viewer + s + state.docs.length) % state.docs.length);
+  const viewable = () => state.docs.filter((d) => !d.locked);
+  const stepViewer = (s) => {
+    const v = viewable(); if (!v.length) return;
+    const k = v.indexOf(state.docs[state.viewer]);
+    openViewer(state.docs.indexOf(v[(k + s + v.length) % v.length]));
+  };
+
+  /* ---------- request access form ---------- */
+  function openRequest() {
+    const dlg = $("#request");
+    state.acc.form ||= { name: "", company: "", email: "", message: "", sent: false, err: "" };
+    renderRequest();
+    if (!dlg.open) dlg.showModal();
+    setTimeout(() => $("#rq-name")?.focus(), 30);
+  }
+
+  function readRequest() {
+    const f = state.acc.form;
+    if (!f || f.sent || !$("#rq-name")) return;
+    ["name", "company", "email", "message"].forEach((k) => (f[k] = $(`#rq-${k}`).value));
+  }
+
+  function renderRequest() {
+    const f = state.acc.form, t = T().acc, dlg = $("#request");
+    if (f.sent) {
+      dlg.innerHTML = `<div class="rq sent">
+          <span class="acc-ic big">${icon("mail")}</span>
+          <h2>${esc(t.sentTitle)}</h2>
+          <p>${esc(t.sent(f.name.trim(), f.email.trim()))}</p>
+          <button class="btn primary" data-acc="close">${esc(t.done)}</button>
+        </div>`;
+      return;
+    }
+    const opt = `<small>${esc(t.optional)}</small>`;
+    dlg.innerHTML = `<form class="rq" id="rq-form" novalidate>
+        <div class="rq-head"><h2>${esc(t.formTitle)}</h2>
+          <button type="button" class="icon-btn" data-acc="close" aria-label="${esc(T().close)}">${icon("x")}</button></div>
+        <p class="rq-intro">${esc(t.formIntro)}</p>
+        <div class="rq-pair">
+        <label><span>${esc(t.name)} <b aria-hidden="true">*</b></span><input id="rq-name" name="name" autocomplete="name" maxlength="100" required value="${esc(f.name)}"></label>
+        <label><span>${esc(t.email)} <b aria-hidden="true">*</b></span><input id="rq-email" name="email" type="email" autocomplete="email" maxlength="150" required value="${esc(f.email)}"></label></div>
+        <label><span>${esc(t.company)} ${opt}</span><input id="rq-company" name="company" autocomplete="organization" maxlength="150" value="${esc(f.company)}"></label>
+        <label><span>${esc(t.message)} ${opt}</span><textarea id="rq-message" name="message" rows="2" maxlength="1500" placeholder="${esc(t.messagePh)}">${esc(f.message)}</textarea></label>
+        <input class="hp" name="website" id="rq-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="rq-privacy">${icon("shield")}<span>${esc(t.privacy)}</span></p>
+        <p class="rq-err" role="alert">${esc(f.err)}</p>
+        <div class="rq-actions">
+          <button type="button" class="btn ghost" data-acc="close">${esc(t.cancel)}</button>
+          <button type="submit" class="btn primary" id="rq-send">${icon("mail")}<span>${esc(t.send)}</span></button>
+        </div>
+      </form>`;
+  }
+
+  async function submitRequest() {
+    readRequest();
+    const f = state.acc.form, t = T().acc;
+    const showErr = (m, field) => { f.err = m; $(".rq-err").textContent = m; if (field) $(field).focus(); };
+    if (f.name.trim().length < 2) return showErr(t.errName, "#rq-name");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) return showErr(t.errEmail, "#rq-email");
+    const btn = $("#rq-send");
+    btn.disabled = true; btn.querySelector("span").textContent = t.sending; showErr("");
+    try {
+      const r = await apiPost({
+        action: "request", lang: state.lang, website: $("#rq-website").value,
+        name: f.name.trim(), email: f.email.trim(), company: f.company.trim(), message: f.message.trim()
+      });
+      if (!r.ok) {
+        const m = { name: t.errName, email: t.errEmail, duplicate: t.errDuplicate, busy: t.errBusy }[r.error];
+        if (m) { btn.disabled = false; btn.querySelector("span").textContent = t.send; return showErr(m); }
+        throw new Error(r.error);
+      }
+      f.sent = true; renderRequest();
+    } catch (e) {
+      console.warn(e);
+      btn.disabled = false; btn.querySelector("span").textContent = t.send;
+      showErr(t.errSend(D.person.email));
+    }
+  }
 
   function downloadVCard() {
     const p = D.person;
@@ -551,6 +786,7 @@
     const u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u);
     renderAll();
     if ($("#viewer").open && state.viewer >= 0) openViewer(state.viewer);
+    if ($("#request").open) { readRequest(); renderRequest(); }
   }
 
   /* ---------- events ---------- */
@@ -576,6 +812,8 @@
     }
     if (el.dataset.docCat) { state.docCat = el.dataset.docCat; return renderView(); }
     if (el.dataset.doc) return openViewer(+el.dataset.doc);
+    if (el.dataset.acc === "open") return openRequest();
+    if (el.dataset.acc === "close") { $("#request").close(); if (state.acc.form?.sent) state.acc.form = null; return; }
     if (el.dataset.v === "close") return $("#viewer").close();
     if (el.dataset.v === "prev") return stepViewer(-1);
     if (el.dataset.v === "next") return stepViewer(1);
@@ -598,6 +836,13 @@
     const v = location.hash.slice(1);
     if (VIEWS.includes(v) && v !== state.view) go(v);
   });
+
+  document.addEventListener("submit", (e) => {
+    if (e.target.id === "rq-form") { e.preventDefault(); submitRequest(); }
+  });
+  const request = $("#request");
+  request.addEventListener("click", (e) => { if (e.target === request) request.close(); });
+  request.addEventListener("close", () => { readRequest(); if (state.acc.form?.sent) state.acc.form = null; });
 
   const viewer = $("#viewer");
   viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });

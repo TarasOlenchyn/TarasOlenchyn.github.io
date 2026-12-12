@@ -137,6 +137,17 @@
     <div class="msg" id="cv-msg"></div>
   </section>
 
+  <!-- Private storage for documents on request -->
+  <section class="box hidden" id="drivebox">
+    <h2>Приватне сховище документів</h2>
+    <p class="help" style="margin-top:0">Документи доступні відвідувачам лише після вашого схвалення: файли лежать у приватній папці на Google Drive, а на сайті видно тільки назви й розмиті мініатюри. Для завантаження й видалення потрібен ключ адміністратора — його показує функція <code>setup()</code> у Google Apps Script (див. <code>apps-script/README.md</code>).</p>
+    <div class="row two" style="align-items:end">
+      <label>Ключ адміністратора документів<input type="password" id="adminkey" autocomplete="off"></label>
+      <button class="btn" id="adminkey-save" type="button" style="justify-self:start">Зберегти ключ</button>
+    </div>
+    <div class="msg" id="drive-msg"></div>
+  </section>
+
   <!-- Upload / edit -->
   <section class="box hidden" id="editor">
     <h2 id="form-title">Додати документ</h2>
@@ -182,7 +193,7 @@
   </section>
 </div>
 <script src="assets/editor.js?v=6"></script>
-<script src="assets/admin.js?v=6"></script>
+<script src="assets/admin.js?v=7"></script>
 <script src="assets/theme.js?v=6"></script>
 </body>
 </html>

@@ -1,0 +1,4 @@
+{
+  "_help": "URL of the Google Apps Script web app (see apps-script/README.md). Empty = documents are open to everyone.",
+  "endpoint": ""
+}
