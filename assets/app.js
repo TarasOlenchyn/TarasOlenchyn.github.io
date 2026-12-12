@@ -30,11 +30,11 @@
       langsTitle: "Мови",
       licenseTitle: "Посвідчення водія",
       eduTitle: "Освіта та підвищення кваліфікації",
-      docsTitle: "Дипломи, сертифікати та подяки",
+      docsTitle: "Дипломи, сертифікати та рекомендації",
       docsIntro: "Скан-копії документів. Натисніть на документ, щоб переглянути його.",
       docsEmpty: "Документи незабаром з’являться тут.",
       docsAll: "Усі",
-      cats: { diplomas: "Дипломи", certificates: "Сертифікати", references: "Рекомендації", awards: "Подяки та нагороди", other: "Інше" },
+      cats: { diplomas: "Дипломи", certificates: "Сертифікати", references: "Рекомендаційні листи", completion: "Документи про закінчення", clearance: "Довідки про несудимість", languages: "Мовні сертифікати", other: "Інше" },
       open: "Відкрити в новій вкладці",
       download: "Завантажити",
       close: "Закрити",
@@ -82,7 +82,7 @@
       docsIntro: "Scanned copies. Click a document to view it.",
       docsEmpty: "Documents will be available here soon.",
       docsAll: "All",
-      cats: { diplomas: "Diplomas", certificates: "Certificates", references: "References", awards: "Letters of appreciation & awards", other: "Other" },
+      cats: { diplomas: "Diplomas", certificates: "Certificates", references: "Letters of reference", completion: "Completion documents", clearance: "Certificates of good conduct", languages: "Language certificates", other: "Other" },
       open: "Open in new tab",
       download: "Download",
       close: "Close",
@@ -126,11 +126,11 @@
       langsTitle: "Sprachen",
       licenseTitle: "Führerschein",
       eduTitle: "Aus- und Weiterbildung",
-      docsTitle: "Zeugnisse, Zertifikate & Danksagungen",
+      docsTitle: "Zeugnisse & Zertifikate",
       docsIntro: "Gescannte Unterlagen. Klicken Sie auf ein Dokument, um es zu öffnen.",
       docsEmpty: "Die Dokumente werden in Kürze hier bereitgestellt.",
       docsAll: "Alle",
-      cats: { diplomas: "Diplome & Zeugnisse", certificates: "Zertifikate", references: "Arbeitszeugnisse & Referenzen", awards: "Danksagungen & Auszeichnungen", other: "Sonstiges" },
+      cats: { diplomas: "Diplome", certificates: "Zertifikate", references: "Arbeitszeugnisse", completion: "Abschlussdokumente", clearance: "Führungszeugnisse", languages: "Sprachzertifikate", other: "Sonstiges" },
       open: "In neuem Tab öffnen",
       download: "Herunterladen",
       close: "Schließen",
@@ -150,7 +150,7 @@
     }
   };
 
-  const CATS = ["diplomas", "certificates", "references", "awards", "other"];
+  const CATS = ["diplomas", "certificates", "references", "completion", "clearance", "languages", "other"];
   let D; // CV content, loaded from data/cv.json (edited via admin.html)
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];

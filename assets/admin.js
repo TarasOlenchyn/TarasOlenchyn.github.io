@@ -5,7 +5,7 @@
   const BRANCH = "main";
   const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
   const META_PATH = "documents/meta.json";
-  const CAT_UK = { diplomas: "Дипломи", certificates: "Сертифікати", references: "Рекомендації", awards: "Подяки", other: "Інше" };
+  const CAT_UK = { diplomas: "Дипломи", certificates: "Сертифікати", references: "Рекомендаційні листи", completion: "Документи про закінчення", clearance: "Довідки про несудимість", languages: "Мовні сертифікати", other: "Інше" };
   const MAX = 25 * 1024 * 1024;
 
   const $ = (s) => document.querySelector(s);

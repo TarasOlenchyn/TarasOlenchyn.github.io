@@ -24,8 +24,10 @@ https://tarasolenchyn.github.io/?lang=de — зручно надсилати р�
    |---|---|
    | `documents/files/diplomas/` | Дипломи |
    | `documents/files/certificates/` | Сертифікати |
-   | `documents/files/references/` | Рекомендації / Arbeitszeugnisse |
-   | `documents/files/awards/` | Подяки та нагороди |
+   | `documents/files/references/` | Рекомендаційні листи / Arbeitszeugnisse |
+   | `documents/files/completion/` | Документи про закінчення / Abschlussdokumente |
+   | `documents/files/clearance/` | Довідки про несудимість / Führungszeugnisse |
+   | `documents/files/languages/` | Мовні сертифікати / Sprachzertifikate |
    | `documents/files/other/` | Інше |
 2. **Add file → Upload files** → перетягніть файл → **Commit changes**.
 3. Порада щодо назви файлу: `2025-09-zertifikat-dtz-b1.pdf` — дата на початку автоматично
