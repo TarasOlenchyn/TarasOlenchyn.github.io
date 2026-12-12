@@ -10,74 +10,18 @@
     "date": "2026-06",
     "thumb": "thumbs/files__other__2026-06-diplom-evaluation.pdf.jpg"
   },
-  "files/references/2026-04-arbeitszeugnis-krankenhaus-peremyschljany.pdf": {
+  "files/references/2026-04-arbeitszeugnisse-taras-olenchyn.pdf": {
     "title": {
-      "uk": "Рекомендаційний лист (характеристика) · DE / EN / UA",
-      "en": "Employment reference · DE / EN / UA",
-      "de": "Arbeitszeugnis · DE / EN / UA"
+      "uk": "Рекомендаційні листи та характеристики (6 стор.)",
+      "en": "Employment references & letters of recommendation (6 pages)",
+      "de": "Arbeitszeugnisse & Empfehlungsschreiben (6 Seiten)"
     },
     "issuer": {
-      "uk": "КП «Перемишлянська центральна районна лікарня»",
-      "en": "Peremyshliany Central District Hospital",
-      "de": "Zentrales Kreiskrankenhaus Peremyschljany"
+      "uk": "Перемишлянська ЦРЛ · Перемишлянська РДА · Львівська ОДА · LSP LLC",
+      "en": "Peremyshliany Central District Hospital · Peremyshliany District State Administration · Lviv Regional State Administration · LSP LLC",
+      "de": "Zentrales Kreiskrankenhaus Peremyschljany · Kreisverwaltung Peremyschljany · Gebietsverwaltung Lwiw · LSP LLC"
     },
     "date": "2026-04",
-    "thumb": "thumbs/files__references__2026-04-arbeitszeugnis-krankenhaus-peremyschljany.pdf.jpg"
-  },
-  "files/references/2026-04-empfehlungsschreiben-aspen-technology-labs.pdf": {
-    "title": {
-      "uk": "Рекомендаційний лист (англійською)",
-      "en": "Letter of recommendation",
-      "de": "Empfehlungsschreiben (Englisch)"
-    },
-    "issuer": {
-      "uk": "Aspen Technology Labs, Inc.",
-      "en": "Aspen Technology Labs, Inc.",
-      "de": "Aspen Technology Labs, Inc."
-    },
-    "date": "2026-04",
-    "thumb": "thumbs/files__references__2026-04-empfehlungsschreiben-aspen-technology-labs.pdf.jpg"
-  },
-  "files/references/2024-11-empfehlungsschreiben-lsp.pdf": {
-    "title": {
-      "uk": "Рекомендаційний лист",
-      "en": "Letter of recommendation (Ukrainian)",
-      "de": "Empfehlungsschreiben (Ukrainisch)"
-    },
-    "issuer": {
-      "uk": "ТОВ «Логістик Сервіс Провайдер» (LSP LLC)",
-      "en": "Logistic Service Provider LLC (LSP)",
-      "de": "Logistic Service Provider LLC (LSP)"
-    },
-    "date": "2024-11",
-    "thumb": "thumbs/files__references__2024-11-empfehlungsschreiben-lsp.pdf.jpg"
-  },
-  "files/references/2021-02-empfehlungsschreiben-kreisverwaltung-peremyschljany.pdf": {
-    "title": {
-      "uk": "Рекомендаційний лист",
-      "en": "Letter of recommendation (Ukrainian)",
-      "de": "Empfehlungsschreiben (Ukrainisch)"
-    },
-    "issuer": {
-      "uk": "Перемишлянська районна державна адміністрація",
-      "en": "Peremyshliany District State Administration",
-      "de": "Kreisverwaltung Peremyschljany"
-    },
-    "date": "2021-02",
-    "thumb": "thumbs/files__references__2021-02-empfehlungsschreiben-kreisverwaltung-peremyschljany.pdf.jpg"
-  },
-  "files/references/2021-02-empfehlungsschreiben-waehlerregister-lwiw.pdf": {
-    "title": {
-      "uk": "Рекомендаційний лист",
-      "en": "Letter of recommendation (Ukrainian)",
-      "de": "Empfehlungsschreiben (Ukrainisch)"
-    },
-    "issuer": {
-      "uk": "Львівська ОДА — Відділ адміністрування Державного реєстру виборців",
-      "en": "Lviv Regional State Administration — State Voter Register Administration",
-      "de": "Gebietsverwaltung Lwiw — Verwaltung des Staatlichen Wählerregisters"
-    },
-    "date": "2021-02",
-    "thumb": "thumbs/files__references__2021-02-empfehlungsschreiben-waehlerregister-lwiw.pdf.jpg"
+    "thumb": "thumbs/files__references__2026-04-arbeitszeugnisse-taras-olenchyn.pdf.jpg"
   }
 }
