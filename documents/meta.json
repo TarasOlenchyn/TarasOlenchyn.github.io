@@ -23,5 +23,147 @@
     },
     "date": "2026-04",
     "thumb": "thumbs/files__references__2026-04-arbeitszeugnisse-taras-olenchyn.pdf.jpg"
+  },
+  "files/clearance/2026-04-fuehrungszeugnis-deutschland.pdf": {
+    "title": {
+      "uk": "Довідка про несудимість (Німеччина)",
+      "en": "Certificate of good conduct (Germany)",
+      "de": "Führungszeugnis (Deutschland)"
+    },
+    "issuer": {
+      "uk": "Федеральне відомство юстиції, Бонн",
+      "en": "Federal Office of Justice, Bonn",
+      "de": "Bundesamt für Justiz, Bonn"
+    },
+    "date": "2026-04",
+    "thumb": "thumbs/files__clearance__2026-04-fuehrungszeugnis-deutschland.pdf.jpg"
+  },
+  "files/clearance/2026-04-vytiah-nesudymist-ukraina.pdf": {
+    "title": {
+      "uk": "Витяг про несудимість (Україна)",
+      "en": "Certificate of no criminal record (Ukraine)",
+      "de": "Führungszeugnis (Ukraine)"
+    },
+    "issuer": {
+      "uk": "Міністерство внутрішніх справ України",
+      "en": "Ministry of Internal Affairs of Ukraine",
+      "de": "Innenministerium der Ukraine"
+    },
+    "date": "2026-04",
+    "thumb": "thumbs/files__clearance__2026-04-vytiah-nesudymist-ukraina.pdf.jpg"
+  },
+  "files/certificates/2026-01-integrationskurs-leben-in-deutschland.pdf": {
+    "title": {
+      "uk": "Сертифікат інтеграційного курсу та тест «Leben in Deutschland» (31/33)",
+      "en": "Integration course certificate & “Leben in Deutschland” test (31/33)",
+      "de": "Zertifikat Integrationskurs & Test „Leben in Deutschland“ (31/33)"
+    },
+    "issuer": {
+      "uk": "Федеральне відомство з питань міграції та біженців (BAMF)",
+      "en": "Federal Office for Migration and Refugees (BAMF)",
+      "de": "Bundesamt für Migration und Flüchtlinge (BAMF)"
+    },
+    "date": "2026-01",
+    "thumb": "thumbs/files__certificates__2026-01-integrationskurs-leben-in-deutschland.pdf.jpg"
+  },
+  "files/languages/2025-11-dtz-b1.pdf": {
+    "title": {
+      "uk": "Німецька мова B1 — Deutsch-Test für Zuwanderer",
+      "en": "German B1 — Deutsch-Test für Zuwanderer",
+      "de": "Deutsch B1 — Deutsch-Test für Zuwanderer"
+    },
+    "issuer": "g.a.s.t. / BAMF",
+    "date": "2025-11",
+    "thumb": "thumbs/files__languages__2025-11-dtz-b1.pdf.jpg"
+  },
+  "files/certificates/2026-04-daa-aktivierung.pdf": {
+    "title": {
+      "uk": "Курс «Aktivierung» — пошук роботи, цифрові компетенції",
+      "en": "“Aktivierung” course — job application, digital skills",
+      "de": "Lehrgang „Aktivierung“ — Bewerbungsmanagement, digitale Kompetenzen"
+    },
+    "issuer": {
+      "uk": "Deutsche Angestellten-Akademie, Брюль",
+      "en": "Deutsche Angestellten-Akademie, Brühl",
+      "de": "Deutsche Angestellten-Akademie, Brühl"
+    },
+    "date": "2026-04",
+    "thumb": "thumbs/files__certificates__2026-04-daa-aktivierung.pdf.jpg"
+  },
+  "files/certificates/2019-loda-podyaka.pdf": {
+    "title": {
+      "uk": "Подяка за організацію виборів 2019 року",
+      "en": "Letter of appreciation — 2019 elections",
+      "de": "Danksagung — Wahlen 2019"
+    },
+    "issuer": {
+      "uk": "Львівська обласна державна адміністрація",
+      "en": "Lviv Regional State Administration",
+      "de": "Gebietsverwaltung Lwiw"
+    },
+    "date": "2019",
+    "thumb": "thumbs/files__certificates__2019-loda-podyaka.pdf.jpg"
+  },
+  "files/certificates/2025-11-imt-understanding-german-and-work.pdf": {
+    "title": {
+      "uk": "Коучинг «Understanding German and Work» (252 год.)",
+      "en": "Coaching “Understanding German and Work” (252 lessons)",
+      "de": "Coaching „Understanding German and Work“ (252 UE)"
+    },
+    "issuer": "IMT International Motivation Training, Berlin",
+    "date": "2025-11",
+    "thumb": "thumbs/files__certificates__2025-11-imt-understanding-german-and-work.pdf.jpg"
+  },
+  "files/certificates/2018-11-softserve-html5.pdf": {
+    "title": {
+      "uk": "HTML5 App Development Fundamentals (HTML5/CSS3/JavaScript)",
+      "en": "HTML5 App Development Fundamentals (HTML5/CSS3/JavaScript)",
+      "de": "HTML5 App Development Fundamentals (HTML5/CSS3/JavaScript)"
+    },
+    "issuer": "SoftServe IT Academy, Lviv",
+    "date": "2018-11",
+    "thumb": "thumbs/files__certificates__2018-11-softserve-html5.pdf.jpg"
+  },
+  "files/diplomas/2013-diplomy-bachelor-specialist.pdf": {
+    "title": {
+      "uk": "Дипломи бакалавра (2012) і спеціаліста (2013) з додатками",
+      "en": "Bachelor (2012) and Specialist (2013) diplomas with supplements",
+      "de": "Bachelor- (2012) und Spezialist-Diplom (2013) mit Anlagen"
+    },
+    "issuer": {
+      "uk": "Львівський державний університет внутрішніх справ",
+      "en": "Lviv State University of Internal Affairs",
+      "de": "Staatliche Universität für Innere Angelegenheiten Lwiw"
+    },
+    "date": "2013-06",
+    "thumb": "thumbs/files__diplomas__2013-diplomy-bachelor-specialist.pdf.jpg"
+  },
+  "files/diplomas/2024-02-diplome-uebersetzung-de.pdf": {
+    "title": {
+      "uk": "Нотаріальний переклад дипломів німецькою",
+      "en": "Certified German translation of diplomas",
+      "de": "Beglaubigte Diplomübersetzung (Deutsch)"
+    },
+    "issuer": {
+      "uk": "Бюро перекладів «Галицький перекладач», нотаріус, Львів",
+      "en": "“Halytskyj Perekladach” translation agency, notary, Lviv",
+      "de": "Übersetzungsbüro „Halytskyj Perekladach“, Notar, Lwiw"
+    },
+    "date": "2024-02",
+    "thumb": "thumbs/files__diplomas__2024-02-diplome-uebersetzung-de.pdf.jpg"
+  },
+  "files/completion/2008-06-atestat-schulabschluss.pdf": {
+    "title": {
+      "uk": "Атестат про повну загальну середню освіту з додатком",
+      "en": "Certificate of complete secondary education with supplement",
+      "de": "Schulabschlusszeugnis (Atestat) mit Anlage"
+    },
+    "issuer": {
+      "uk": "Перемишлянська загальноосвітня школа №2",
+      "en": "Peremyshliany Secondary School No. 2",
+      "de": "Allgemeinbildende Schule Nr. 2, Peremyschljany"
+    },
+    "date": "2008-06",
+    "thumb": "thumbs/files__completion__2008-06-atestat-schulabschluss.pdf.jpg"
   }
 }

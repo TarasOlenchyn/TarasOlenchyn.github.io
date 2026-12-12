@@ -182,7 +182,7 @@
 
   /* ---------- dates ---------- */
   const NOW = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; })();
-  const fmtYM = (ym) => (ym ? `${ym.slice(5, 7)}/${ym.slice(0, 4)}` : T().present);
+  const fmtYM = (ym) => (ym ? (ym.length > 4 ? `${ym.slice(5, 7)}/${ym.slice(0, 4)}` : ym) : T().present);
   const monthsBetween = (a, b) => {
     const [y1, m1] = a.split("-").map(Number);
     const [y2, m2] = (b || NOW).split("-").map(Number);
