@@ -15,10 +15,41 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=4">
+  <link rel="stylesheet" href="assets/style.css?v=5">
   <style>
     body { padding-bottom: 60px; }
-    .adm { width: min(860px, 100% - 32px); margin: 0 auto; padding-top: 40px; }
+    /* content editor */
+    .ed-field { margin: 0 0 14px; }
+    .ed-label { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+    .ed-langs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .ed-lang { display: grid; gap: 4px; }
+    .ed-lang span { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+    textarea { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); width: 100%; resize: vertical; line-height: 1.45; }
+    .ed-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+    .ed-row label { display: flex; align-items: center; gap: 6px; font-size: 13.5px; }
+    .ed-row input[type=month] { width: auto; }
+    .ed-inline input, .ed-check input, .ed-chip input { width: auto; }
+    .ed-check { display: flex; align-items: center; gap: 8px; }
+    .ed-check .ed-label { margin: 0; font-weight: 500; }
+    .ed-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ed-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; background: var(--bg); cursor: pointer; }
+    .ed-list { display: grid; gap: 8px; }
+    .ed-item { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+    .ed-item > summary { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; list-style: none; }
+    .ed-item > summary::-webkit-details-marker { display: none; }
+    .ed-item-title { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ed-tools { display: flex; gap: 4px; }
+    .ed-item[open] > summary { border-bottom: 1px solid var(--line); }
+    .ed-item-body { padding: 14px 12px 4px; }
+    .ed-list.nested .ed-item { background: var(--surface); }
+    .ed-list > .btn { justify-self: start; }
+    .ed-bar { position: sticky; bottom: 0; display: flex; gap: 10px; align-items: center; justify-content: flex-end;
+      margin: 16px -22px -22px; padding: 12px 22px; background: var(--surface); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius); }
+    .ed-state { margin-right: auto; font-size: 13px; color: var(--muted); }
+    .ed-state.dirty { color: #b7791f; font-weight: 600; }
+    .btn:disabled { opacity: .45; cursor: default; transform: none; }
+    @media (max-width: 720px) { .ed-langs { grid-template-columns: 1fr; } }
+    .adm { width: min(1040px, 100% - 32px); margin: 0 auto; padding-top: 40px; }
     .adm h1 { font: 500 32px/1.2 var(--serif); margin-bottom: 6px; }
     .adm .muted { color: var(--muted); margin: 0 0 24px; }
     .box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 16px; }
@@ -79,11 +110,29 @@
     <div class="msg" id="login-msg"></div>
   </section>
 
+  <!-- Content editor -->
+  <section class="box hidden" id="editbox">
+    <h2>Інформація на сайті</h2>
+    <p class="help" style="margin-top:0">Оберіть розділ, змініть текст (для кожної мови окреме поле) і натисніть «Зберегти». Записи у списках розгортаються кліком; ↑ ↓ — змінити порядок, ✕ — видалити.</p>
+    <div class="filters" id="ed-tabs"></div>
+    <div id="ed-body"></div>
+    <div class="ed-bar">
+      <span class="ed-state" id="ed-state"></span>
+      <button class="btn ghost sm" id="ed-reset" type="button">Скасувати зміни</button>
+      <button class="btn primary" id="ed-save" type="button" disabled>Зберегти на сайт</button>
+    </div>
+    <div class="msg" id="ed-msg"></div>
+  </section>
+
   <!-- CV language versions -->
   <section class="box hidden" id="cvbox">
     <h2>Резюме (CV) — мовні версії</h2>
     <p class="help" style="margin-top:0">Рекрутери бачать ці файли в лівій панелі сайту й можуть завантажити потрібну мову. Новий файл замінює старий. Лише PDF, до 25 МБ.</p>
     <ul class="list" id="cvlist"></ul>
+    <p class="help" style="font-size:13px;margin:12px 0 0">Змінили тексти на сайті й хочете оновити PDF? Відкрийте версію для друку
+      (<a href="cv/print.html?lang=de" target="_blank" rel="noopener">DE</a> ·
+      <a href="cv/print.html?lang=en" target="_blank" rel="noopener">EN</a> ·
+      <a href="cv/print.html?lang=uk" target="_blank" rel="noopener">UA</a>) → Ctrl+P → «Зберегти як PDF» (без колонтитулів) → «Замінити» тут.</p>
     <input type="file" id="cvfile" accept=".pdf" class="hidden">
     <div class="msg" id="cv-msg"></div>
   </section>
@@ -130,7 +179,8 @@
     <p class="muted" style="margin:14px 0 0;font-size:13px">Стан публікації: <a href="https://github.com/TarasOlenchyn/TarasOlenchyn.github.io/actions" target="_blank" rel="noopener">GitHub Actions</a></p>
   </section>
 </div>
-<script src="assets/admin.js?v=4"></script>
-<script src="assets/theme.js?v=4"></script>
+<script src="assets/editor.js?v=5"></script>
+<script src="assets/admin.js?v=5"></script>
+<script src="assets/theme.js?v=5"></script>
 </body>
 </html>

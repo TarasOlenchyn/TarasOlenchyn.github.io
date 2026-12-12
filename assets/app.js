@@ -151,7 +151,7 @@
   };
 
   const CATS = ["diplomas", "certificates", "references", "awards", "other"];
-  const D = window.CV;
+  let D; // CV content, loaded from data/cv.json (edited via admin.html)
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -405,7 +405,7 @@
               <p class="edu-when">${esc(fmtPeriod(e.period))}</p>
               <h3>${esc(L(e.title))}</h3>
               <p class="org">${esc(L(e.org))}</p>
-              ${e.note ? `<p class="note">${esc(L(e.note))}</p>` : ""}
+              ${L(e.note) ? `<p class="note">${esc(L(e.note))}</p>` : ""}
             </div>
           </li>`).join("")}
       </ol>`;
@@ -608,5 +608,8 @@
     if (e.key === "ArrowRight") stepViewer(1);
   });
 
-  renderAll(); loadCv(); loadDocs();
+  fetch("data/cv.json", { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((json) => { D = json; renderAll(); loadCv(); loadDocs(); })
+    .catch(() => { $("#view").innerHTML = '<p class="hint">Daten konnten nicht geladen werden. Bitte Seite neu laden. / Could not load data — please reload.</p>'; });
 })();

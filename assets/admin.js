@@ -281,6 +281,8 @@
       await gh("");
       (($("#remember").checked) ? localStorage : sessionStorage).setItem("gh_token", token);
       $("#login").classList.add("hidden");
+      window.ADMIN = { gh, commit, b64ToText, textToB64, BRANCH };
+      document.dispatchEvent(new Event("admin:ready"));
       $("#cvbox").classList.remove("hidden");
       $("#editor").classList.remove("hidden");
       $("#docs").classList.remove("hidden");

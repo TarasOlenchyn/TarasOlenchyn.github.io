@@ -37,11 +37,10 @@
 </head>
 <body>
 <div class="page" id="cv"></div>
-<script src="../assets/data.js"></script>
 <script>
-(() => {
+fetch("../data/cv.json", { cache: "no-cache" }).then((r) => r.json()).then((CVDATA) => {
   const lang = new URLSearchParams(location.search).get("lang") || "en";
-  const D = window.CV;
+  const D = CVDATA;
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang] ?? o.en ?? o.de);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const S = {
@@ -115,13 +114,13 @@
         <div>
           <div class="role">${esc(L(e.title))}</div>
           <div class="org">${esc(L(e.org))}</div>
-          ${e.note ? `<div class="note">${esc(L(e.note))}</div>` : ""}
+          ${L(e.note) ? `<div class="note">${esc(L(e.note))}</div>` : ""}
         </div>
       </div>`).join("")}
 
     <h2>${S.misc}</h2>
     <div class="foot"><span>${S.license}: ${esc(L(p.license))}</span><span>${S.place}</span></div>`;
-})();
+});
 </script>
 </body>
 </html>
