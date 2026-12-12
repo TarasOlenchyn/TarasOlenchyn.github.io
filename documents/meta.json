@@ -1,6 +1,6 @@
 {
   "_help": "Optional titles in three languages. Key = path inside the documents folder, e.g. files/certificates/2025-09-dtz-b1.pdf. The admin page (admin.html) fills this in automatically.",
-  "files/other/2026-06-diplom-evaluation.pdf": {
+  "files/completion/2026-06-diplom-evaluation.pdf": {
     "title": {
       "uk": "Zeugnisbewertung DE",
       "en": "Zeugnisbewertung DE",
@@ -8,7 +8,7 @@
     },
     "issuer": "Zentralstelle für ausländisches Bildungswesen",
     "date": "2026-06",
-    "thumb": "thumbs/files__other__2026-06-diplom-evaluation.pdf.jpg"
+    "thumb": "thumbs/files__completion__2026-06-diplom-evaluation.pdf.jpg"
   },
   "files/references/2026-04-arbeitszeugnisse-taras-olenchyn.pdf": {
     "title": {
