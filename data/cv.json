@@ -34,9 +34,9 @@
     "photo": "assets/photo.jpg"
   },
   "summary": {
-    "uk": "Фахівець з адміністрування та ІТ з понад 12-річним досвідом у державному управлінні, ІТ-підтримці та управлінні даними. Впровадив систему електронного документообігу в районній державній адміністрації, вів державний реєстр із персональними даними та відповідав за інформаційну безпеку й електронні підписи. Магістр менеджменту (менеджмент організацій і адміністрування) — диплом оцінено німецьким Центральним бюро з питань іноземної освіти (ZAB). З 2026 року працюю в Stadtwerke Hürth AöR. ",
-    "en": "Administration and IT professional with more than 12 years of experience in public administration, IT support and data management. Rolled out an electronic document management system across an entire district administration, maintained a state register containing personal data and was responsible for information security and digital signatures. Master’s degree in Management (Organisational Management and Administration), evaluated by Germany’s Central Office for Foreign Education (ZAB). Working at Stadtwerke Hürth AöR since 2026",
-    "de": "Verwaltungs- und IT-Fachkraft mit über 12 Jahren Berufserfahrung in öffentlicher Verwaltung, IT-Support und Datenmanagement. Einführung eines elektronischen Dokumentenmanagementsystems in einer Kreisverwaltung, Führung eines staatlichen Registers mit personenbezogenen Daten sowie Verantwortung für Informationssicherheit und digitale Signaturen. Master in Management (Organisationsmanagement und Verwaltung), von der ZAB bewertet. Seit 2026 bei der Stadtwerke Hürth AöR tätig. "
+    "uk": "Фахівець з адміністрування та ІТ з понад 12-річним досвідом у державному управлінні, ІТ-підтримці та управлінні даними. Впровадив систему електронного документообігу в районній державній адміністрації, вів державний реєстр із персональними даними та відповідав за інформаційну безпеку й електронні підписи. Спеціаліст з менеджменту (менеджмент організацій і адміністрування) — диплом оцінено німецьким Центральним бюро з питань іноземної освіти (ZAB). З 2026 року працюю в Stadtwerke Hürth AöR. ",
+    "en": "Administration and IT professional with more than 12 years of experience in public administration, IT support and data management. Rolled out an electronic document management system across an entire district administration, maintained a state register containing personal data and was responsible for information security and digital signatures. Specialist degree in Management (Organisational Management and Administration), evaluated by Germany’s Central Office for Foreign Education (ZAB). Working at Stadtwerke Hürth AöR since 2026",
+    "de": "Verwaltungs- und IT-Fachkraft mit über 12 Jahren Berufserfahrung in öffentlicher Verwaltung, IT-Support und Datenmanagement. Einführung eines elektronischen Dokumentenmanagementsystems in einer Kreisverwaltung, Führung eines staatlichen Registers mit personenbezogenen Daten sowie Verantwortung für Informationssicherheit und digitale Signaturen. Spezialist in Management (Organisationsmanagement und Verwaltung), von der ZAB bewertet. Seit 2026 bei der Stadtwerke Hürth AöR tätig. "
   },
   "stats": [
     {
@@ -66,9 +66,9 @@
     {
       "value": "ZAB",
       "label": {
-        "uk": "оцінений диплом магістра",
-        "en": "evaluated Master’s degree",
-        "de": "bewerteter Masterabschluss"
+        "uk": "оцінений диплом спеціаліста",
+        "en": "evaluated Specialist degree",
+        "de": "bewerteter Spezialist-Abschluss"
       }
     }
   ],
@@ -934,9 +934,9 @@
       ],
       "kind": "degree",
       "title": {
-        "uk": "Магістр менеджменту — менеджмент організацій і адміністрування",
-        "en": "Master’s in Management — Organisational Management and Administration",
-        "de": "Master in Management — Organisationsmanagement und Verwaltung"
+        "uk": "Спеціаліст з менеджменту — менеджмент організацій і адміністрування",
+        "en": "Specialist degree in Management — Organisational Management and Administration",
+        "de": "Spezialist in Management — Organisationsmanagement und Verwaltung"
       },
       "org": {
         "uk": "Львівський державний університет внутрішніх справ",

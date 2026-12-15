@@ -2,7 +2,7 @@
   "use strict";
 
   const LANGS = ["uk", "en", "de"];
-  const VIEWS = ["profile", "experience", "skills", "education", "documents"];
+  const VIEWS = ["profile", "experience", "skills", "education"]; // "documents" tab hidden for now; code kept
   const UI = {
     uk: {
       htmlTitle: "Тарас Оленчин — Адміністрування · ІТ · Дані",
